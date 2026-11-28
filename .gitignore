@@ -1,0 +1,27 @@
+# Local Android SDK path (each developer has a different one).
+local.properties
+
+# Gradle caches and generated build output.
+.gradle/
+**/build/
+
+# Android Studio: keep only intentionally shared code styles/run configurations.
+.idea/*
+!.idea/codeStyles/
+!.idea/runConfigurations/
+*.iml
+
+# Native build and Android Studio generated files.
+.externalNativeBuild/
+.cxx/
+captures/
+
+# Generated Android packages and local temporary files.
+*.apk
+*.aab
+tmp/
+
+# Logs and operating-system clutter.
+*.log
+.DS_Store
+Thumbs.db
