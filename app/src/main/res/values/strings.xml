@@ -141,4 +141,8 @@ Responsable(s) :
     <string name="notes_detail_title">Détails de la note</string>
     <string name="notes_detail_updated">Modifiée le %1$s</string>
     <string name="notes_no_content">Aucun contenu</string>
+
+    <string name="notes_image_desc">Image de la note</string>
+    <string name="notes_remove_image_title">Retirer cette image ?</string>
+    <string name="notes_remove">Retirer</string>
 </resources>

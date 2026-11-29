@@ -23,6 +23,10 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import android.net.Uri;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+
 import com.example.edusphere.R;
 import com.google.android.material.appbar.MaterialToolbar;
 
@@ -80,6 +84,29 @@ public class NoteDetailActivity extends AppCompatActivity {
         content.setText(note.getContent().isEmpty()
                 ? getString(R.string.notes_no_content)
                 : note.getContent());
+
+        showImages();
+    }
+
+    /** Affiche les images de la note en grand, l'une sous l'autre. */
+    private void showImages() {
+        LinearLayout container = findViewById(R.id.note_detail_images);
+        container.removeAllViews();
+        for (String uri : note.getImageUris()) {
+            ImageView image = new ImageView(this);
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, dp(200));
+            params.topMargin = dp(8);
+            image.setLayoutParams(params);
+            image.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            image.setContentDescription(getString(R.string.notes_image_desc));
+            image.setImageURI(Uri.parse(uri));
+            container.addView(image);
+        }
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
     }
 
     // ------------------------------------------------ Options Menu (Toolbar)
