@@ -1,5 +1,16 @@
+/*
+ * Projet : EduSphere
+ * Fichier : MainActivity.java
+ * Description : Activité principale (temporaire). Ouvre pour l'instant le
+ *               module Planning ; le Dashboard et la navigation commune
+ *               seront ajoutés ici (coordination Mohamed / Abdelouafi).
+ * Responsable(s) :
+ * - Er-raqui Abdelouafi
+ * - Mohamed Nezhari (accès au Calendrier)
+ */
 package com.example.edusphere;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.activity.EdgeToEdge;
@@ -7,6 +18,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import com.example.edusphere.calendar.CalendarActivity;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -19,6 +32,13 @@ public class MainActivity extends AppCompatActivity {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
+        });
+
+        // Navigation vers le Planning avec une donnée transmise par putExtra().
+        findViewById(R.id.button_open_calendar).setOnClickListener(v -> {
+            Intent intent = new Intent(this, CalendarActivity.class);
+            intent.putExtra(CalendarActivity.EXTRA_SOURCE, getString(R.string.calendar_opened_from_home));
+            startActivity(intent);
         });
     }
 }

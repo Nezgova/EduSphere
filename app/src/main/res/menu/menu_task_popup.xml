@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Projet : EduSphere
+Fichier : menu_task_popup.xml
+Description : PopupMenu d'une tâche : Détails, Modifier, Supprimer
+Responsable(s) :
+- Mohamed Nezhari
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/popup_details" android:title="@string/task_action_details" />
+    <item android:id="@+id/popup_edit" android:title="@string/task_action_edit" />
+    <item android:id="@+id/popup_delete" android:title="@string/task_action_delete" />
+</menu>

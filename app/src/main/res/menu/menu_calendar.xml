@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Projet : EduSphere
+Fichier : menu_calendar.xml
+Description : Options Menu de l'écran Calendrier (Aujourd'hui, Ajouter, Prochaines échéances)
+Responsable(s) :
+- Mohamed Nezhari
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_today"
+        android:icon="@drawable/ic_today"
+        android:title="@string/calendar_menu_today"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/action_add_task"
+        android:icon="@drawable/ic_add"
+        android:title="@string/calendar_menu_add"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_upcoming"
+        android:title="@string/calendar_menu_upcoming"
+        app:showAsAction="never" />
+</menu>

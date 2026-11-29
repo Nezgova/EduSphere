@@ -10,6 +10,7 @@ Responsable(s) :
 
     <!-- ===== Module Calendrier / Planning (Mohamed Nezhari) ===== -->
     <string name="open_calendar">Ouvrir le calendrier</string>
+    <string name="calendar_opened_from_home">Ouvert depuis l\'accueil</string>
     <string name="calendar_title">Calendrier</string>
     <string name="calendar_mode_month">Mois</string>
     <string name="calendar_mode_week">Semaine</string>

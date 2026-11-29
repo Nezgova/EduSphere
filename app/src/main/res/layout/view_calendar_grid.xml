@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Projet : EduSphere
+Fichier : view_calendar_grid.xml
+Description : Partie haute du calendrier : sélecteur Mois/Semaine/Jour (RadioGroup), navigation précédent/suivant et grille des jours (TableLayout). Incluse dans fragment_calendar.xml (portrait et paysage).
+Responsable(s) :
+- Mohamed Nezhari
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <!-- Sélecteur segmenté Mois / Semaine / Jour -->
+    <RadioGroup
+        android:id="@+id/calendar_mode_group"
+        android:layout_width="match_parent"
+        android:layout_height="36dp"
+        android:background="@drawable/bg_segment_track"
+        android:checkedButton="@+id/mode_month"
+        android:orientation="horizontal"
+        android:padding="3dp">
+
+        <RadioButton
+            android:id="@+id/mode_month"
+            style="@style/EduSphere.Segment"
+            android:text="@string/calendar_mode_month" />
+
+        <RadioButton
+            android:id="@+id/mode_week"
+            style="@style/EduSphere.Segment"
+            android:text="@string/calendar_mode_week" />
+
+        <RadioButton
+            android:id="@+id/mode_day"
+            style="@style/EduSphere.Segment"
+            android:text="@string/calendar_mode_day" />
+    </RadioGroup>
+
+    <!-- Navigation : < Janvier 2025 > -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/calendar_prev"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/calendar_prev"
+            android:src="@drawable/ic_chevron_left"
+            app:tint="@color/edu_text_primary" />
+
+        <TextView
+            android:id="@+id/calendar_period_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:textColor="@color/edu_text_primary"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/calendar_next"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/calendar_next"
+            android:src="@drawable/ic_chevron_right"
+            app:tint="@color/edu_text_primary" />
+    </LinearLayout>
+
+    <!-- Grille des jours : la ligne d'en-tête L M M J V S D et les semaines
+         sont ajoutées dynamiquement par CalendarFragment. -->
+    <TableLayout
+        android:id="@+id/calendar_table"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:stretchColumns="*" />
+</LinearLayout>

@@ -23,6 +23,12 @@
         </activity>
         <!-- Module Calendrier / Planning (Mohamed Nezhari) -->
         <activity
+            android:name=".calendar.CalendarActivity"
+            android:exported="false"
+            android:label="@string/calendar_title"
+            android:parentActivityName=".MainActivity"
+            android:theme="@style/Theme.EduSphere.Calendar" />
+        <activity
             android:name=".calendar.TaskFormActivity"
             android:exported="false"
             android:parentActivityName=".calendar.CalendarActivity"
