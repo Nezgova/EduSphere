@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
+<?xml version="1.0" encoding="utf-8"?><!--
 Projet : EduSphere
 Fichier : activity_main.xml
 Description : Écran principal (temporaire). Contient pour l'instant un bouton
@@ -8,6 +7,7 @@ Description : Écran principal (temporaire). Contient pour l'instant un bouton
 Responsable(s) :
 - Er-raqui Abdelouafi
 - Mohamed Nezhari (bouton d'accès au Calendrier)
+- AIT OUCHN Soufiane (bouton d'accès aux Notes)
 -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -32,5 +32,23 @@ Responsable(s) :
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
+
+    <!-- Accès au module Notes (AIT OUCHN Soufiane) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/button_open_notes"
+        android:layout_width="wrap_content"
+        android:layout_height="56dp"
+        android:layout_marginTop="16dp"
+        android:backgroundTint="@color/edu_primary"
+        android:paddingHorizontal="24dp"
+        android:text="@string/open_notes"
+        android:textColor="@color/white"
+        app:cornerRadius="14dp"
+        app:icon="@drawable/ic_edit_note"
+        app:iconTint="@color/white"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/button_open_calendar" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

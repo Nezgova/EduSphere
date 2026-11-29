@@ -7,6 +7,7 @@
  * Responsable(s) :
  * - Er-raqui Abdelouafi
  * - Mohamed Nezhari (accès au Calendrier)
+ * - AIT OUCHN Soufiane (accès aux Notes)
  */
 package com.example.edusphere;
 
@@ -20,6 +21,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.edusphere.calendar.CalendarActivity;
+
+import com.example.edusphere.notes.NotesActivity;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -40,5 +43,9 @@ public class MainActivity extends AppCompatActivity {
             intent.putExtra(CalendarActivity.EXTRA_SOURCE, getString(R.string.calendar_opened_from_home));
             startActivity(intent);
         });
+
+        // Navigation vers les Notes (AIT OUCHN Soufiane)
+        findViewById(R.id.button_open_notes).setOnClickListener(v ->
+                startActivity(new Intent(this, NotesActivity.class)));
     }
 }
