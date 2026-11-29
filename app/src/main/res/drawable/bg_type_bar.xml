@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Projet : EduSphere
+Fichier : bg_type_bar.xml
+Description : Forme (shape) : barre de couleur du type de tâche (teintée en Java)
+Responsable(s) :
+- Mohamed Nezhari
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/edu_primary" />
+    <corners android:radius="2dp" />
+</shape>

@@ -1,3 +1,101 @@
+<!--
+Projet : EduSphere
+Fichier : strings.xml
+Description : Textes centralisés de l'application EduSphere
+Responsable(s) :
+- Équipe Groupe 5 (textes calendrier : Mohamed Nezhari)
+-->
 <resources>
     <string name="app_name">EduSphere</string>
+
+    <!-- ===== Module Calendrier / Planning (Mohamed Nezhari) ===== -->
+    <string name="open_calendar">Ouvrir le calendrier</string>
+    <string name="calendar_title">Calendrier</string>
+    <string name="calendar_mode_month">Mois</string>
+    <string name="calendar_mode_week">Semaine</string>
+    <string name="calendar_mode_day">Jour</string>
+    <string name="calendar_prev">Précédent</string>
+    <string name="calendar_next">Suivant</string>
+    <string name="calendar_events_of">Événements du %1$s</string>
+    <string name="calendar_no_events">Aucun événement ce jour-là.\nAppuyez sur + pour en ajouter un.</string>
+    <string name="calendar_add_task">Ajouter une tâche</string>
+    <string name="calendar_menu_today">Aujourd\'hui</string>
+    <string name="calendar_menu_add">Ajouter</string>
+    <string name="calendar_menu_upcoming">Prochaines échéances</string>
+    <string name="calendar_upcoming_none">Aucune échéance à venir.</string>
+    <string name="calendar_upcoming_title">Prochaines échéances</string>
+
+    <!-- Popup / suppression -->
+    <string name="task_action_details">Détails</string>
+    <string name="task_action_edit">Modifier</string>
+    <string name="task_action_delete">Supprimer</string>
+    <string name="task_delete_title">Supprimer la tâche ?</string>
+    <string name="task_delete_message">« %1$s » sera supprimée définitivement du planning.</string>
+    <string name="task_deleted">Tâche supprimée</string>
+    <string name="dialog_cancel">Annuler</string>
+    <string name="dialog_ok">OK</string>
+
+    <!-- Formulaire de tâche -->
+    <string name="form_title_add">Ajouter une tâche</string>
+    <string name="form_title_edit">Modifier la tâche</string>
+    <string name="form_mode_manual">Manuel</string>
+    <string name="form_mode_voice">Voix (IA)</string>
+    <string name="form_label_title">Titre</string>
+    <string name="form_hint_title">Ex. : Devoir Android</string>
+    <string name="form_label_type">Type</string>
+    <string name="form_label_description">Description</string>
+    <string name="form_hint_description">Détails, consignes, salle…</string>
+    <string name="form_label_date">Date</string>
+    <string name="form_label_time">Heure</string>
+    <string name="form_label_deadline">Échéance (optionnelle)</string>
+    <string name="form_deadline_enable">Définir une échéance</string>
+    <string name="form_label_reminder">Rappel</string>
+    <string name="form_reminder_enable">Me rappeler avant</string>
+    <string name="form_cancel">Annuler</string>
+    <string name="form_add">Ajouter</string>
+    <string name="form_save">Enregistrer</string>
+    <string name="form_error_title">Le titre est obligatoire</string>
+    <string name="form_added">Tâche ajoutée au planning</string>
+    <string name="form_updated">Tâche modifiée</string>
+    <string name="form_reminder_set">Rappel programmé %1$s (simulation)</string>
+    <string name="form_discard_title">Abandonner les modifications ?</string>
+    <string name="form_discard_message">Les informations saisies seront perdues.</string>
+    <string name="form_discard_yes">Abandonner</string>
+
+    <!-- Mode voix / IA (simulé) -->
+    <string name="voice_hint">Appuyez sur le micro et dictez votre tâche.\nEx. : « Ajoute un examen de Java vendredi à 10 h »</string>
+    <string name="voice_listening">Écoute en cours…</string>
+    <string name="voice_transcript_label">Transcription (à vérifier)</string>
+    <string name="voice_sample_transcript">« Ajoute un devoir de base de données pour demain à 12 h, à rendre avant 23 h 59 »</string>
+    <string name="voice_prefilled">Champs préremplis par l\'IA : vérifiez-les puis appuyez sur Ajouter.</string>
+    <string name="voice_mic_desc">Microphone – dicter une tâche</string>
+
+    <!-- Types de tâches -->
+    <string-array name="task_types">
+        <item>Devoir</item>
+        <item>Projet</item>
+        <item>Séance</item>
+        <item>Examen</item>
+        <item>Autre</item>
+    </string-array>
+
+    <!-- Délais de rappel -->
+    <string-array name="reminder_options">
+        <item>10 minutes avant</item>
+        <item>30 minutes avant</item>
+        <item>1 heure avant</item>
+        <item>1 jour avant</item>
+    </string-array>
+
+    <!-- Détails -->
+    <string name="details_title">Détails de la tâche</string>
+    <string name="details_type">Type</string>
+    <string name="details_date">Date et heure</string>
+    <string name="details_deadline">Échéance</string>
+    <string name="details_reminder">Rappel</string>
+    <string name="details_description">Description</string>
+    <string name="details_none">Aucune</string>
+    <string name="details_no_description">Pas de description.</string>
+    <string name="details_not_found">Cette tâche n\'existe plus.</string>
+    <string name="task_due_at">À rendre avant %1$s</string>
 </resources>

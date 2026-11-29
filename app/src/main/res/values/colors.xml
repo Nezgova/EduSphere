@@ -1,5 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+Projet : EduSphere
+Fichier : colors.xml
+Description : Palette de couleurs commune de l'application EduSphere
+Responsable(s) :
+- Équipe Groupe 5 (palette calendrier : Mohamed Nezhari)
+-->
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Palette EduSphere (d'après la maquette UI) -->
+    <color name="edu_primary">#FF6C5CE7</color>
+    <color name="edu_primary_dark">#FF5546C9</color>
+    <color name="edu_primary_light">#FFEEEBFF</color>
+    <color name="edu_background">#FFF7F6FD</color>
+    <color name="edu_surface">#FFFFFFFF</color>
+    <color name="edu_text_primary">#FF1F1D2B</color>
+    <color name="edu_text_secondary">#FF6E6B80</color>
+    <color name="edu_divider">#FFE6E4F0</color>
+    <color name="edu_danger">#FFE5484D</color>
+
+    <!-- Couleurs des types de tâches (module Calendrier) -->
+    <color name="type_devoir">#FFF2994A</color>
+    <color name="type_projet">#FF6C5CE7</color>
+    <color name="type_seance">#FF27AE60</color>
+    <color name="type_examen">#FFE5484D</color>
+    <color name="type_autre">#FF8E8BA3</color>
 </resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Projet : EduSphere
+Fichier : bg_mic_button.xml
+Description : Forme (shape) : grand bouton rond du microphone (mode IA)
+Responsable(s) :
+- Mohamed Nezhari
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <solid android:color="@color/edu_primary" />
+</shape>

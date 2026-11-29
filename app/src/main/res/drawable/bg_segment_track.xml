@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Projet : EduSphere
+Fichier : bg_segment_track.xml
+Description : Forme (shape) : piste du sélecteur Mois / Semaine / Jour
+Responsable(s) :
+- Mohamed Nezhari
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/edu_primary_light" />
+    <corners android:radius="20dp" />
+</shape>
