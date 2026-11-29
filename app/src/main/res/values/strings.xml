@@ -137,4 +137,8 @@ Responsable(s) :
     <string name="notes_delete_message">« %1$s » sera définitivement supprimée.</string>
     <string name="notes_cancel">Annuler</string>
     <string name="notes_deleted">Note supprimée</string>
+
+    <string name="notes_detail_title">Détails de la note</string>
+    <string name="notes_detail_updated">Modifiée le %1$s</string>
+    <string name="notes_no_content">Aucun contenu</string>
 </resources>

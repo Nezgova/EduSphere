@@ -56,14 +56,14 @@ public class NotesFragment extends Fragment {
         emptyText = view.findViewById(R.id.notes_empty);
 
         // ListView + ArrayAdapter (exigence du TP)
-        adapter = new NoteAdapter(requireContext(), displayedNotes, this::showNoteMenu); // PopupMenu : étape suivante
+        adapter = new NoteAdapter(requireContext(), displayedNotes, this::showNoteMenu);
         listView.setAdapter(adapter);
 
-        // Clic sur une note → ouvrir le formulaire en mode modification
+        // Clic sur une note → afficher ses détails
         listView.setOnItemClickListener((parent, v, position, id) ->
-                openForm(displayedNotes.get(position)));
+                openDetail(displayedNotes.get(position)));
 
-        // Bouton + → formulaire (étape suivante)
+        // Bouton + → formulaire vide (nouvelle note)
         view.findViewById(R.id.notes_fab_add).setOnClickListener(v ->
                 startActivity(new Intent(requireContext(), NoteFormActivity.class)));
 
@@ -91,6 +91,13 @@ public class NotesFragment extends Fragment {
         adapter.notifyDataSetChanged(); // dit à la ListView de se redessiner
 
         emptyText.setVisibility(displayedNotes.isEmpty() ? View.VISIBLE : View.GONE);
+    }
+
+    /** Ouvre l'écran détails (l'id est transmis par putExtra). */
+    private void openDetail(Note note) {
+        Intent intent = new Intent(requireContext(), NoteDetailActivity.class);
+        intent.putExtra(NoteFormActivity.EXTRA_NOTE_ID, note.getId());
+        startActivity(intent);
     }
 
     /** Ouvre le formulaire en mode modification (l'id est transmis par putExtra). */

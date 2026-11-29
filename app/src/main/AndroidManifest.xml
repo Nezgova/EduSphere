@@ -51,5 +51,10 @@
             android:parentActivityName=".notes.NotesActivity"
             android:theme="@style/Theme.EduSphere.Calendar"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".notes.NoteDetailActivity"
+            android:exported="false"
+            android:parentActivityName=".notes.NotesActivity"
+            android:theme="@style/Theme.EduSphere.Calendar" />
     </application>
 </manifest>
