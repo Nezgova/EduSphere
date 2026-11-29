@@ -19,6 +19,9 @@ import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import android.widget.PopupMenu;
+import androidx.appcompat.app.AlertDialog;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
@@ -53,17 +56,12 @@ public class NotesFragment extends Fragment {
         emptyText = view.findViewById(R.id.notes_empty);
 
         // ListView + ArrayAdapter (exigence du TP)
-        adapter = new NoteAdapter(requireContext(), displayedNotes,
-                (anchor, note) -> showComingSoon()); // PopupMenu : étape suivante
+        adapter = new NoteAdapter(requireContext(), displayedNotes, this::showNoteMenu); // PopupMenu : étape suivante
         listView.setAdapter(adapter);
 
         // Clic sur une note → ouvrir le formulaire en mode modification
-        listView.setOnItemClickListener((parent, v, position, id) -> {
-            Note note = displayedNotes.get(position);
-            Intent intent = new Intent(requireContext(), NoteFormActivity.class);
-            intent.putExtra(NoteFormActivity.EXTRA_NOTE_ID, note.getId()); // donnée transmise
-            startActivity(intent);
-        });
+        listView.setOnItemClickListener((parent, v, position, id) ->
+                openForm(displayedNotes.get(position)));
 
         // Bouton + → formulaire (étape suivante)
         view.findViewById(R.id.notes_fab_add).setOnClickListener(v ->
@@ -95,7 +93,42 @@ public class NotesFragment extends Fragment {
         emptyText.setVisibility(displayedNotes.isEmpty() ? View.VISIBLE : View.GONE);
     }
 
-    private void showComingSoon() {
-        Toast.makeText(requireContext(), R.string.notes_coming_soon, Toast.LENGTH_SHORT).show();
+    /** Ouvre le formulaire en mode modification (l'id est transmis par putExtra). */
+    private void openForm(Note note) {
+        Intent intent = new Intent(requireContext(), NoteFormActivity.class);
+        intent.putExtra(NoteFormActivity.EXTRA_NOTE_ID, note.getId()); // donnée transmise
+        startActivity(intent);
+    }
+
+    /** PopupMenu du bouton ⋮ : Modifier / Supprimer. */
+    private void showNoteMenu(View anchor, Note note) {
+        PopupMenu popup = new PopupMenu(requireContext(), anchor);
+        popup.getMenuInflater().inflate(R.menu.menu_note_popup, popup.getMenu());
+        popup.setOnMenuItemClickListener(item -> {
+            if (item.getItemId() == R.id.note_popup_edit) {
+                openForm(note);
+                return true;
+            } else if (item.getItemId() == R.id.note_popup_delete) {
+                confirmDelete(note);
+                return true;
+            }
+            return false;
+        });
+        popup.show();
+    }
+
+    /** AlertDialog : demande confirmation avant de supprimer la note. */
+    private void confirmDelete(Note note) {
+        new AlertDialog.Builder(requireContext())
+                .setTitle(R.string.notes_delete_title)
+                .setMessage(getString(R.string.notes_delete_message, note.getTitle()))
+                .setNegativeButton(R.string.notes_cancel, null)
+                .setPositiveButton(R.string.notes_menu_delete, (dialog, which) -> {
+                    NoteRepository.getInstance().delete(note);
+                    refreshList(); // la note disparaît tout de suite de la liste
+                    Toast.makeText(requireContext(), R.string.notes_deleted,
+                            Toast.LENGTH_SHORT).show();
+                })
+                .show();
     }
 }

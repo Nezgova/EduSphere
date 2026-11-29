@@ -130,4 +130,11 @@ Responsable(s) :
 
     <string name="notes_error_title_required">Le titre est obligatoire</string>
     <string name="notes_saved">Note enregistrée</string>
+
+    <string name="notes_menu_edit">Modifier</string>
+    <string name="notes_menu_delete">Supprimer</string>
+    <string name="notes_delete_title">Supprimer la note ?</string>
+    <string name="notes_delete_message">« %1$s » sera définitivement supprimée.</string>
+    <string name="notes_cancel">Annuler</string>
+    <string name="notes_deleted">Note supprimée</string>
 </resources>
