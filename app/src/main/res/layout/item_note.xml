@@ -69,7 +69,7 @@ Responsable(s) :
         android:layout_width="40dp"
         android:layout_height="40dp"
         android:background="?attr/selectableItemBackgroundBorderless"
-        android:contentDescription="@string/notes_add"
+        android:contentDescription="@string/notes_options"
         android:src="@drawable/ic_more_vert" />
 
 </LinearLayout>

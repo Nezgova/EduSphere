@@ -108,4 +108,10 @@ Responsable(s) :
     <string name="notes_search_hint">Rechercher une note…</string>
     <string name="notes_empty">Aucune note pour le moment</string>
     <string name="notes_add">Ajouter une note</string>
+
+    <string name="notes_options">Options de la note</string>
+    <string name="notes_today">Aujourd\'hui</string>
+    <string name="notes_yesterday">Hier</string>
+    <string name="notes_subtitle_text">%1$s · Texte</string>
+    <string name="notes_subtitle_images">%1$s · %2$d image(s)</string>
 </resources>
