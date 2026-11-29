@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Projet : EduSphere
+Fichier : bg_segment_option.xml
+Description : Sélecteur : fond d'une option du sélecteur segmenté (cochée = pilule violette)
+Responsable(s) :
+- Mohamed Nezhari
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/bg_segment_selected" android:state_checked="true" />
+    <item android:drawable="@android:color/transparent" />
+</selector>

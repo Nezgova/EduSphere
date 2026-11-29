@@ -21,6 +21,18 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- Module Calendrier / Planning (Mohamed Nezhari) -->
+        <activity
+            android:name=".calendar.TaskFormActivity"
+            android:exported="false"
+            android:parentActivityName=".calendar.CalendarActivity"
+            android:theme="@style/Theme.EduSphere.Calendar"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".calendar.TaskDetailActivity"
+            android:exported="false"
+            android:parentActivityName=".calendar.CalendarActivity"
+            android:theme="@style/Theme.EduSphere.Calendar" />
     </application>
 
 </manifest>

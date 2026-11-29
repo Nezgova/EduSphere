@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Projet : EduSphere
+Fichier : segment_text.xml
+Description : Sélecteur de couleur : texte blanc si l'option est cochée, violet sinon
+Responsable(s) :
+- Mohamed Nezhari
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/white" android:state_checked="true" />
+    <item android:color="@color/edu_primary" />
+</selector>

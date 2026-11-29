@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Projet : EduSphere
+Fichier : activity_task_detail.xml
+Description : Détails d'une tâche sélectionnée dans le calendrier (type, date,
+              échéance, rappel, description) avec boutons Modifier / Supprimer.
+Responsable(s) :
+- Mohamed Nezhari
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/detail_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/edu_background"
+    android:orientation="vertical"
+    tools:context=".calendar.TaskDetailActivity">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/detail_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/edu_background"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:navigationIconTint="@color/edu_text_primary"
+        app:title="@string/details_title"
+        app:titleCentered="true"
+        app:titleTextColor="@color/edu_text_primary" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <!-- En-tête : barre de couleur + titre -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <View
+                    android:id="@+id/detail_type_bar"
+                    android:layout_width="5dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_type_bar" />
+
+                <TextView
+                    android:id="@+id/detail_title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:textColor="@color/edu_text_primary"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Carte d'informations (TableLayout : libellé | valeur) -->
+            <TableLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:background="@drawable/bg_card"
+                android:padding="16dp"
+                android:shrinkColumns="1"
+                android:stretchColumns="1">
+
+                <TableRow android:paddingVertical="6dp">
+
+                    <TextView
+                        style="@style/EduSphere.DetailLabel"
+                        android:text="@string/details_type" />
+
+                    <TextView
+                        android:id="@+id/detail_type"
+                        style="@style/EduSphere.DetailValue" />
+                </TableRow>
+
+                <TableRow android:paddingVertical="6dp">
+
+                    <TextView
+                        style="@style/EduSphere.DetailLabel"
+                        android:text="@string/details_date" />
+
+                    <TextView
+                        android:id="@+id/detail_date"
+                        style="@style/EduSphere.DetailValue" />
+                </TableRow>
+
+                <TableRow android:paddingVertical="6dp">
+
+                    <TextView
+                        style="@style/EduSphere.DetailLabel"
+                        android:text="@string/details_deadline" />
+
+                    <TextView
+                        android:id="@+id/detail_deadline"
+                        style="@style/EduSphere.DetailValue" />
+                </TableRow>
+
+                <TableRow android:paddingVertical="6dp">
+
+                    <TextView
+                        style="@style/EduSphere.DetailLabel"
+                        android:text="@string/details_reminder" />
+
+                    <TextView
+                        android:id="@+id/detail_reminder"
+                        style="@style/EduSphere.DetailValue" />
+                </TableRow>
+            </TableLayout>
+
+            <TextView
+                style="@style/EduSphere.FormLabel"
+                android:layout_marginTop="20dp"
+                android:text="@string/details_description" />
+
+            <TextView
+                android:id="@+id/detail_description"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:lineSpacingExtra="4dp"
+                android:padding="16dp"
+                android:textColor="@color/edu_text_primary"
+                android:textSize="14sp" />
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/edu_surface"
+        android:orientation="horizontal"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="12dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/detail_delete"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_marginEnd="12dp"
+            android:layout_weight="1"
+            android:text="@string/task_action_delete"
+            android:textColor="@color/edu_danger"
+            app:cornerRadius="12dp"
+            app:icon="@drawable/ic_delete"
+            app:iconTint="@color/edu_danger"
+            app:strokeColor="@color/edu_danger" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/detail_edit"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1"
+            android:backgroundTint="@color/edu_primary"
+            android:text="@string/task_action_edit"
+            android:textColor="@color/white"
+            app:cornerRadius="12dp"
+            app:icon="@drawable/ic_edit_note"
+            app:iconTint="@color/white" />
+    </LinearLayout>
+</LinearLayout>

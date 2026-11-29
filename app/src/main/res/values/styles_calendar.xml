@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Projet : EduSphere
+Fichier : styles_calendar.xml
+Description : Styles du module Calendrier / Planning (thème des écrans,
+              options du sélecteur segmenté, libellés et champs du formulaire).
+Responsable(s) :
+- Mohamed Nezhari
+-->
+<resources>
+
+    <!-- Thème des écrans du Planning : hérite du thème commun et applique la
+         palette EduSphere (utilisée aussi par DatePicker/TimePicker/AlertDialog). -->
+    <style name="Theme.EduSphere.Calendar" parent="Theme.EduSphere">
+        <item name="colorPrimary">@color/edu_primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/edu_primary_light</item>
+        <item name="colorSecondary">@color/edu_primary</item>
+        <item name="colorAccent">@color/edu_primary</item>
+        <item name="android:windowBackground">@color/edu_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <!-- Option du sélecteur Mois / Semaine / Jour et Manuel / Voix -->
+    <style name="EduSphere.Segment" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:button">@null</item>
+        <item name="android:background">@drawable/bg_segment_option</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/segment_text</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <!-- Libellé au-dessus d'un champ du formulaire -->
+    <style name="EduSphere.FormLabel" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">14dp</item>
+        <item name="android:layout_marginBottom">6dp</item>
+        <item name="android:textColor">@color/edu_text_primary</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Écran Détails : libellé (colonne de gauche) et valeur (colonne de droite) -->
+    <style name="EduSphere.DetailLabel" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginEnd">16dp</item>
+        <item name="android:textColor">@color/edu_text_secondary</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="EduSphere.DetailValue" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/edu_text_primary</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Champ « cliquable » (date, heure) qui ressemble à un EditText -->
+    <style name="EduSphere.FormField" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">@drawable/bg_input</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:textColor">@color/edu_text_primary</item>
+        <item name="android:textColorHint">@color/edu_text_secondary</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:drawableTint">@color/edu_primary</item>
+    </style>
+</resources>

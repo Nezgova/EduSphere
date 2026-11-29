@@ -67,6 +67,8 @@ Responsable(s) :
     <string name="voice_listening">Écoute en cours…</string>
     <string name="voice_transcript_label">Transcription (à vérifier)</string>
     <string name="voice_sample_transcript">« Ajoute un devoir de base de données pour demain à 12 h, à rendre avant 23 h 59 »</string>
+    <string name="voice_sample_title">Devoir : Base de données</string>
+    <string name="voice_sample_description">Ajouté par la saisie vocale (IA simulée).</string>
     <string name="voice_prefilled">Champs préremplis par l\'IA : vérifiez-les puis appuyez sur Ajouter.</string>
     <string name="voice_mic_desc">Microphone – dicter une tâche</string>
 

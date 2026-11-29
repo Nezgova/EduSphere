@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Projet : EduSphere
+Fichier : activity_task_form.xml
+Description : Formulaire d'ajout / de modification d'une tâche : mode Manuel ou
+              Voix (IA simulée), titre, type (Spinner), description, date et
+              heure (DatePicker/TimePicker), échéance facultative et rappel.
+Responsable(s) :
+- Mohamed Nezhari
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/form_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/edu_background"
+    android:orientation="vertical"
+    tools:context=".calendar.TaskFormActivity">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/form_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/edu_background"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:navigationIconTint="@color/edu_text_primary"
+        app:title="@string/form_title_add"
+        app:titleCentered="true"
+        app:titleTextColor="@color/edu_text_primary" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingBottom="16dp">
+
+            <!-- Manuel / Voix (IA) -->
+            <RadioGroup
+                android:id="@+id/form_mode_group"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_segment_track"
+                android:checkedButton="@+id/form_mode_manual"
+                android:orientation="horizontal"
+                android:padding="3dp">
+
+                <RadioButton
+                    android:id="@+id/form_mode_manual"
+                    style="@style/EduSphere.Segment"
+                    android:drawableStart="@drawable/ic_edit_note"
+                    android:paddingEnd="16dp"
+                    android:drawableTint="@color/segment_text"
+                    android:paddingStart="16dp"
+                    android:text="@string/form_mode_manual" />
+
+                <RadioButton
+                    android:id="@+id/form_mode_voice"
+                    style="@style/EduSphere.Segment"
+                    android:drawableStart="@drawable/ic_mic"
+                    android:paddingEnd="16dp"
+                    android:drawableTint="@color/segment_text"
+                    android:paddingStart="16dp"
+                    android:text="@string/form_mode_voice" />
+            </RadioGroup>
+
+            <!-- Panneau vocal (visible seulement en mode Voix) -->
+            <LinearLayout
+                android:id="@+id/form_voice_panel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_card"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/form_voice_hint"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="@string/voice_hint"
+                    android:textColor="@color/edu_text_secondary"
+                    android:textSize="13sp" />
+
+                <ImageButton
+                    android:id="@+id/form_mic_button"
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/bg_mic_button"
+                    android:contentDescription="@string/voice_mic_desc"
+                    android:src="@drawable/ic_mic"
+                    app:tint="@color/white" />
+
+                <ProgressBar
+                    android:id="@+id/form_voice_progress"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="160dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:indeterminate="true"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/form_voice_transcript_label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/voice_transcript_label"
+                    android:textColor="@color/edu_text_primary"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/form_voice_transcript"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/edu_text_secondary"
+                    android:textSize="13sp"
+                    android:textStyle="italic"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- Titre -->
+            <TextView
+                style="@style/EduSphere.FormLabel"
+                android:text="@string/form_label_title" />
+
+            <EditText
+                android:id="@+id/form_title"
+                style="@style/EduSphere.FormField"
+                android:hint="@string/form_hint_title"
+                android:importantForAutofill="no"
+                android:inputType="textCapSentences"
+                android:maxLines="1" />
+
+            <!-- Type -->
+            <TextView
+                style="@style/EduSphere.FormLabel"
+                android:text="@string/form_label_type" />
+
+            <Spinner
+                android:id="@+id/form_type"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_input"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp" />
+
+            <!-- Description -->
+            <TextView
+                style="@style/EduSphere.FormLabel"
+                android:text="@string/form_label_description" />
+
+            <EditText
+                android:id="@+id/form_description"
+                style="@style/EduSphere.FormField"
+                android:layout_height="wrap_content"
+                android:gravity="top|start"
+                android:hint="@string/form_hint_description"
+                android:importantForAutofill="no"
+                android:inputType="textMultiLine|textCapSentences"
+                android:minLines="3"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp" />
+
+            <!-- Date + Heure côte à côte -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="3"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/EduSphere.FormLabel"
+                        android:text="@string/form_label_date" />
+
+                    <TextView
+                        android:id="@+id/form_date"
+                        style="@style/EduSphere.FormField"
+                        android:drawableEnd="@drawable/ic_calendar" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/EduSphere.FormLabel"
+                        android:text="@string/form_label_time" />
+
+                    <TextView
+                        android:id="@+id/form_time"
+                        style="@style/EduSphere.FormField"
+                        android:drawableEnd="@drawable/ic_clock" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Échéance (optionnelle) -->
+            <TextView
+                style="@style/EduSphere.FormLabel"
+                android:text="@string/form_label_deadline" />
+
+            <CheckBox
+                android:id="@+id/form_deadline_check"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:buttonTint="@color/edu_primary"
+                android:text="@string/form_deadline_enable"
+                android:textColor="@color/edu_text_primary" />
+
+            <TextView
+                android:id="@+id/form_deadline"
+                style="@style/EduSphere.FormField"
+                android:drawableEnd="@drawable/ic_clock"
+                android:enabled="false" />
+
+            <!-- Rappel -->
+            <TextView
+                style="@style/EduSphere.FormLabel"
+                android:text="@string/form_label_reminder" />
+
+            <CheckBox
+                android:id="@+id/form_reminder_check"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:buttonTint="@color/edu_primary"
+                android:text="@string/form_reminder_enable"
+                android:textColor="@color/edu_text_primary" />
+
+            <Spinner
+                android:id="@+id/form_reminder"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_input"
+                android:enabled="false"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Annuler / Ajouter -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/edu_surface"
+        android:orientation="horizontal"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="12dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/form_cancel"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_marginEnd="12dp"
+            android:layout_weight="1"
+            android:text="@string/form_cancel"
+            android:textColor="@color/edu_text_primary"
+            app:cornerRadius="12dp"
+            app:strokeColor="@color/edu_divider" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/form_submit"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1"
+            android:backgroundTint="@color/edu_primary"
+            android:text="@string/form_add"
+            android:textColor="@color/white"
+            app:cornerRadius="12dp" />
+    </LinearLayout>
+</LinearLayout>
