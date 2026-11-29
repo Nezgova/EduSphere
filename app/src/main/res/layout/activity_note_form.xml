@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Projet : EduSphere
+Fichier : activity_note_form.xml
+Description : Formulaire de création / modification d'une note (titre, contenu, images).
+Responsable(s) :
+- AIT OUCHN Soufiane
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/note_form_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/edu_background"
+    android:orientation="vertical">
+
+    <!-- Barre du haut : retour + titre -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/note_form_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/edu_background"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:navigationIconTint="@color/edu_text_primary"
+        app:title="@string/notes_new"
+        app:titleCentered="true"
+        app:titleTextColor="@color/edu_text_primary" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Titre -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/notes_label_title"
+                android:textColor="@color/edu_text_primary"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/note_form_title"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_input"
+                android:hint="@string/notes_hint_title"
+                android:inputType="textCapSentences"
+                android:maxLines="1"
+                android:paddingHorizontal="14dp"
+                android:textColor="@color/edu_text_primary"
+                android:textColorHint="@color/edu_text_secondary" />
+
+            <!-- Contenu -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/notes_label_content"
+                android:textColor="@color/edu_text_primary"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/note_form_content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_input"
+                android:gravity="top|start"
+                android:hint="@string/notes_hint_content"
+                android:inputType="textMultiLine|textCapSentences"
+                android:minHeight="180dp"
+                android:padding="14dp"
+                android:textColor="@color/edu_text_primary"
+                android:textColorHint="@color/edu_text_secondary" />
+
+            <!-- Zone « Ajouter des images » -->
+            <LinearLayout
+                android:id="@+id/note_form_add_images"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_note_dashed"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:contentDescription="@null"
+                    android:src="@android:drawable/ic_menu_gallery"
+                    app:tint="@color/edu_primary" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/notes_add_images"
+                    android:textColor="@color/edu_text_primary"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/notes_add_images_hint"
+                    android:textColor="@color/edu_text_secondary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- Images choisies (remplies en Java) -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/note_form_images"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Bouton Enregistrer, toujours visible en bas -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/note_form_save"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_margin="16dp"
+        android:backgroundTint="@color/edu_primary"
+        android:text="@string/notes_save"
+        android:textColor="@color/white"
+        app:cornerRadius="14dp" />
+
+</LinearLayout>

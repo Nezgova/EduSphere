@@ -28,6 +28,8 @@ import com.example.edusphere.R;
 import java.util.ArrayList;
 import java.util.List;
 
+import android.content.Intent;
+
 public class NotesFragment extends Fragment {
 
     private final List<Note> displayedNotes = new ArrayList<>();
@@ -55,14 +57,17 @@ public class NotesFragment extends Fragment {
                 (anchor, note) -> showComingSoon()); // PopupMenu : étape suivante
         listView.setAdapter(adapter);
 
-        // Clic sur une note → afficher son titre (les détails viendront ensuite)
+        // Clic sur une note → ouvrir le formulaire en mode modification
         listView.setOnItemClickListener((parent, v, position, id) -> {
             Note note = displayedNotes.get(position);
-            Toast.makeText(requireContext(), note.getTitle(), Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(requireContext(), NoteFormActivity.class);
+            intent.putExtra(NoteFormActivity.EXTRA_NOTE_ID, note.getId()); // donnée transmise
+            startActivity(intent);
         });
 
         // Bouton + → formulaire (étape suivante)
-        view.findViewById(R.id.notes_fab_add).setOnClickListener(v -> showComingSoon());
+        view.findViewById(R.id.notes_fab_add).setOnClickListener(v ->
+                startActivity(new Intent(requireContext(), NoteFormActivity.class)));
 
         // Recherche : filtre la liste à chaque lettre tapée
         searchField.addTextChangedListener(new TextWatcher() {
