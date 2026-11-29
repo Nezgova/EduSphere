@@ -102,4 +102,10 @@ Responsable(s) :
     <string name="details_no_description">Pas de description.</string>
     <string name="details_not_found">Cette tâche n\'existe plus.</string>
     <string name="task_due_at">À rendre avant %1$s</string>
+
+    <!-- Module Notes (AIT OUCHN Soufiane) -->
+    <string name="notes_title">Notes</string>
+    <string name="notes_search_hint">Rechercher une note…</string>
+    <string name="notes_empty">Aucune note pour le moment</string>
+    <string name="notes_add">Ajouter une note</string>
 </resources>

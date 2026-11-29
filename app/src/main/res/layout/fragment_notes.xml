@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Projet : EduSphere
+Fichier : fragment_notes.xml
+Description : Écran liste des notes (recherche, liste, bouton d'ajout).
+Responsable(s) :
+- AIT OUCHN Soufiane
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/edu_background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Barre de recherche -->
+        <EditText
+            android:id="@+id/notes_search"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_input"
+            android:hint="@string/notes_search_hint"
+            android:inputType="text"
+            android:maxLines="1"
+            android:paddingHorizontal="14dp"
+            android:textColor="@color/edu_text_primary"
+            android:textColorHint="@color/edu_text_secondary" />
+
+        <!-- Liste des notes -->
+        <ListView
+            android:id="@+id/notes_list"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="12dp"
+            android:layout_weight="1"
+            android:divider="@android:color/transparent"
+            android:dividerHeight="8dp" />
+
+        <!-- Message si la liste est vide -->
+        <TextView
+            android:id="@+id/notes_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:padding="24dp"
+            android:text="@string/notes_empty"
+            android:textColor="@color/edu_text_secondary"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- Bouton + -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/notes_fab_add"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="24dp"
+        android:contentDescription="@string/notes_add"
+        android:src="@drawable/ic_add"
+        app:backgroundTint="@color/edu_primary"
+        app:tint="@color/white" />
+
+</FrameLayout>

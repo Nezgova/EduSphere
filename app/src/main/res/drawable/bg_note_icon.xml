@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Projet : EduSphere
+Fichier : bg_note_icon.xml
+Description : Carré arrondi violet clair derrière l'icône d'une note.
+Responsable(s) :
+- AIT OUCHN Soufiane
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/edu_primary_light" />
+    <corners android:radius="10dp" />
+</shape>
