@@ -98,6 +98,7 @@ Responsable(s) :
     <string name="details_reminder">Rappel</string>
     <string name="details_description">Description</string>
     <string name="details_none">Aucune</string>
+    <string name="details_no_reminder">Aucun</string>
     <string name="details_no_description">Pas de description.</string>
     <string name="details_not_found">Cette tâche n\'existe plus.</string>
     <string name="task_due_at">À rendre avant %1$s</string>

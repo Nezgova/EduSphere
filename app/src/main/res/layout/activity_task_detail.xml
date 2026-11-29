@@ -25,6 +25,7 @@ Responsable(s) :
         app:navigationIcon="@drawable/ic_arrow_back"
         app:navigationIconTint="@color/edu_text_primary"
         app:title="@string/details_title"
+        app:subtitleCentered="true"
         app:titleCentered="true"
         app:titleTextColor="@color/edu_text_primary" />
 

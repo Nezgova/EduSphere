@@ -87,7 +87,7 @@ public class TaskDetailActivity extends AppCompatActivity {
         ((TextView) findViewById(R.id.detail_deadline)).setText(task.hasDeadline()
                 ? DateFormats.dateTime(task.getDeadlineMillis()) : getString(R.string.details_none));
         ((TextView) findViewById(R.id.detail_reminder)).setText(task.hasReminder()
-                ? reminders[task.getReminderIndex()] : getString(R.string.details_none));
+                ? reminders[task.getReminderIndex()] : getString(R.string.details_no_reminder));
         ((TextView) findViewById(R.id.detail_description)).setText(
                 TextUtils.isEmpty(task.getDescription())
                         ? getString(R.string.details_no_description) : task.getDescription());
