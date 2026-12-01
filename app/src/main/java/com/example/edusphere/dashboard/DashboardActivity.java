@@ -36,6 +36,8 @@ import com.example.edusphere.calendar.TaskRepository;
 import com.example.edusphere.calendar.TaskType;
 import com.example.edusphere.focus.FocusActivity;
 import com.example.edusphere.profile.ProfileActivity;
+import com.example.edusphere.notes.NoteRepository;
+import com.example.edusphere.notes.NotesActivity;
 import com.google.android.material.appbar.MaterialToolbar;
 
 import java.util.List;
@@ -92,8 +94,9 @@ public class DashboardActivity extends AppCompatActivity {
         // Mode Focus (module de Nouhaila MARSI).
         findViewById(R.id.dashboard_tile_focus).setOnClickListener(v ->
                 startActivity(new Intent(this, FocusActivity.class)));
-        // Notes (Soufiane) : à relier quand son activité existera.
-        findViewById(R.id.dashboard_tile_notes).setOnClickListener(v -> showComingSoon());
+        // Notes (AIT OUCHN Soufiane)
+        findViewById(R.id.dashboard_tile_notes).setOnClickListener(v ->
+                startActivity(new Intent(this, NotesActivity.class)));
     }
 
     /**
@@ -129,8 +132,8 @@ public class DashboardActivity extends AppCompatActivity {
         }
         countTasks.setText(String.valueOf(tasks.size()));
         countExams.setText(String.valueOf(exams));
-        // Module Notes pas encore disponible : 0 en attendant une méthode de comptage.
-        countNotes.setText(String.valueOf(0));
+        // Nombre de notes (module Notes)
+        countNotes.setText(String.valueOf(NoteRepository.getInstance().getAll().size()));
     }
 
     private void refreshNextDeadline() {
