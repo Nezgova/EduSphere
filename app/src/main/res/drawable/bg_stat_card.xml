@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Projet : EduSphere
+Fichier : bg_stat_card.xml
+Description : Forme (shape) : carte violet clair des compteurs du tableau de bord
+Responsable(s) :
+- Er-raqui Abdelouafi
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/edu_primary_light" />
+    <corners android:radius="14dp" />
+</shape>

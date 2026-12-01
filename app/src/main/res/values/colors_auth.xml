@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Projet : EduSphere
+Fichier : colors_auth.xml
+Description : Couleurs propres au Tableau de bord (tuiles de l'accès rapide)
+Responsable(s) :
+- Er-raqui Abdelouafi
+-->
+<resources>
+    <!-- Fond clair + couleur du texte/icône de chaque tuile, d'après la maquette -->
+    <color name="tile_calendar_bg">#FFEEEBFF</color>
+    <color name="tile_calendar_fg">#FF6C5CE7</color>
+    <color name="tile_focus_bg">#FFFDECEC</color>
+    <color name="tile_focus_fg">#FFE5484D</color>
+    <color name="tile_notes_bg">#FFFEF3E6</color>
+    <color name="tile_notes_fg">#FFE08A2E</color>
+    <color name="tile_profile_bg">#FFE8F0FD</color>
+    <color name="tile_profile_fg">#FF3B6FD8</color>
+</resources>

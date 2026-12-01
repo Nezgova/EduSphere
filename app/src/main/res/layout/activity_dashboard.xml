@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Projet : EduSphere
+Fichier : activity_dashboard.xml
+Description : Tableau de bord : Toolbar (salutation + menu), trois compteurs
+              (tâches, examens, notes), carte « Prochaine échéance » et grille
+              « Accès rapide » 2x2 construite avec un TableLayout.
+              ViewGroups utilisés : LinearLayout, ScrollView et TableLayout.
+Responsable(s) :
+- Er-raqui Abdelouafi
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/dashboard_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/edu_background"
+    android:orientation="vertical"
+    tools:context=".dashboard.DashboardActivity">
+
+    <!-- Titre = « Salut, <nom> 👋 » (rempli en Java), sous-titre = phrase d'accueil.
+         Le menu (icône profil + « ⋮ Déconnexion ») est ajouté par onCreateOptionsMenu(). -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/dashboard_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="?attr/actionBarSize"
+        android:background="@color/edu_background"
+        app:subtitle="@string/dashboard_subtitle"
+        app:subtitleTextColor="@color/edu_text_secondary"
+        app:titleTextColor="@color/edu_text_primary" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="24dp">
+
+            <!-- Trois compteurs de même largeur (layout_weight="1" dans le style StatCard) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+            <LinearLayout style="@style/EduSphere.StatCard">
+
+                <TextView
+                    android:id="@+id/dashboard_count_tasks"
+                    style="@style/EduSphere.StatNumber"
+                    tools:text="5" />
+
+                <TextView
+                    style="@style/EduSphere.StatLabel"
+                    android:text="@string/dashboard_tasks" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/EduSphere.StatCard">
+
+                <TextView
+                    android:id="@+id/dashboard_count_exams"
+                    style="@style/EduSphere.StatNumber"
+                    tools:text="5" />
+
+                <TextView
+                    style="@style/EduSphere.StatLabel"
+                    android:text="@string/dashboard_exams" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/EduSphere.StatCard">
+
+                <TextView
+                    android:id="@+id/dashboard_count_notes"
+                    style="@style/EduSphere.StatNumber"
+                    tools:text="5" />
+
+                <TextView
+                    style="@style/EduSphere.StatLabel"
+                    android:text="@string/dashboard_notes" />
+            </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                style="@style/EduSphere.SectionTitle"
+                android:text="@string/dashboard_next_deadline" />
+
+            <!-- Carte cliquable : ouvre le détail de la tâche (module Calendrier) -->
+            <LinearLayout
+                android:id="@+id/dashboard_next_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="14dp">
+
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_stat_card"
+                    android:importantForAccessibility="no"
+                    android:padding="9dp"
+                    android:src="@drawable/ic_calendar"
+                    app:tint="@color/edu_primary" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/dashboard_next_title"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textColor="@color/edu_text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        tools:text="Projet Android" />
+
+                    <TextView
+                        android:id="@+id/dashboard_next_date"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:textColor="@color/edu_text_secondary"
+                        android:textSize="13sp"
+                        tools:text="2 déc. 2026 · 23:59" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_right"
+                    app:tint="@color/edu_text_secondary" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/EduSphere.SectionTitle"
+                android:text="@string/dashboard_quick_access" />
+
+            <!-- Grille 2x2 : chaque TableRow est une ligne, chaque tuile une cellule.
+                 stretchColumns="0,1" étire les deux colonnes sur toute la largeur. -->
+            <TableLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="-6dp"
+                android:layout_marginEnd="-6dp"
+                android:stretchColumns="0,1">
+
+                <TableRow>
+
+                <LinearLayout
+                    android:id="@+id/dashboard_tile_calendar"
+                    style="@style/EduSphere.QuickTile"
+                    android:backgroundTint="@color/tile_calendar_bg">
+
+                    <ImageView
+                        style="@style/EduSphere.QuickTileIcon"
+                        android:src="@drawable/ic_calendar"
+                        app:tint="@color/tile_calendar_fg" />
+
+                    <TextView
+                        style="@style/EduSphere.QuickTileLabel"
+                        android:text="@string/dashboard_calendar"
+                        android:textColor="@color/tile_calendar_fg" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/dashboard_tile_focus"
+                    style="@style/EduSphere.QuickTile"
+                    android:backgroundTint="@color/tile_focus_bg">
+
+                    <ImageView
+                        style="@style/EduSphere.QuickTileIcon"
+                        android:src="@drawable/ic_timer"
+                        app:tint="@color/tile_focus_fg" />
+
+                    <TextView
+                        style="@style/EduSphere.QuickTileLabel"
+                        android:text="@string/dashboard_focus"
+                        android:textColor="@color/tile_focus_fg" />
+                </LinearLayout>
+                </TableRow>
+
+                <TableRow>
+
+                <LinearLayout
+                    android:id="@+id/dashboard_tile_notes"
+                    style="@style/EduSphere.QuickTile"
+                    android:backgroundTint="@color/tile_notes_bg">
+
+                    <ImageView
+                        style="@style/EduSphere.QuickTileIcon"
+                        android:src="@drawable/ic_edit_note"
+                        app:tint="@color/tile_notes_fg" />
+
+                    <TextView
+                        style="@style/EduSphere.QuickTileLabel"
+                        android:text="@string/dashboard_notes"
+                        android:textColor="@color/tile_notes_fg" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/dashboard_tile_profile"
+                    style="@style/EduSphere.QuickTile"
+                    android:backgroundTint="@color/tile_profile_bg">
+
+                    <ImageView
+                        style="@style/EduSphere.QuickTileIcon"
+                        android:src="@drawable/ic_person"
+                        app:tint="@color/tile_profile_fg" />
+
+                    <TextView
+                        style="@style/EduSphere.QuickTileLabel"
+                        android:text="@string/dashboard_profile"
+                        android:textColor="@color/tile_profile_fg" />
+                </LinearLayout>
+                </TableRow>
+            </TableLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

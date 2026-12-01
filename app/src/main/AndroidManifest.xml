@@ -12,15 +12,43 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.EduSphere">
 
+        <!-- Ancien écran principal : n'est plus le lanceur (remplacé par LoginActivity).
+             À garder ou supprimer selon la décision de l'équipe. -->
         <activity
             android:name=".MainActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Module Connexion / Inscription, Tableau de bord et Profil (Er-raqui Abdelouafi) -->
+        <activity
+            android:name=".auth.LoginActivity"
             android:exported="true"
+            android:theme="@style/Theme.EduSphere.Auth"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".auth.RegisterActivity"
+            android:exported="false"
+            android:theme="@style/Theme.EduSphere.Auth"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".dashboard.DashboardActivity"
+            android:exported="false"
+            android:label="@string/dashboard_title"
+            android:theme="@style/Theme.EduSphere.Auth" />
+
+        <activity
+            android:name=".profile.ProfileActivity"
+            android:exported="false"
+            android:parentActivityName=".dashboard.DashboardActivity"
+            android:theme="@style/Theme.EduSphere.Auth"
+            android:windowSoftInputMode="adjustResize" />
 
         <!-- Module Calendrier / Planning (Mohamed Nezhari) -->
         <activity
