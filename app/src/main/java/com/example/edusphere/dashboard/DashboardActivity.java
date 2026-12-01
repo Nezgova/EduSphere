@@ -7,6 +7,7 @@
  *               Options Menu (profil, déconnexion avec boîte de confirmation).
  * Responsable(s) :
  * - Er-raqui Abdelouafi
+ * - AIT OUCHN Soufiane (lien vers les Notes)
  */
 package com.example.edusphere.dashboard;
 
