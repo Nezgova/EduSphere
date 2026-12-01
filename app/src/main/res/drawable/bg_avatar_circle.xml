@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Projet : EduSphere
+Fichier : bg_avatar_circle.xml
+Description : Forme (shape) : cercle violet clair derrière l'avatar
+Responsable(s) :
+- Er-raqui Abdelouafi
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <solid android:color="@color/edu_primary_light" />
+</shape>
