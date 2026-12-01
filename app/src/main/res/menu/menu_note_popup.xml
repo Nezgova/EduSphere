@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Projet : EduSphere
+Fichier : menu_note_popup.xml
+Description : PopupMenu d'une note : Modifier, Supprimer.
+Responsable(s) :
+- AIT OUCHN Soufiane
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/note_popup_edit"
+        android:title="@string/notes_menu_edit" />
+    <item
+        android:id="@+id/note_popup_delete"
+        android:title="@string/notes_menu_delete" />
+</menu>

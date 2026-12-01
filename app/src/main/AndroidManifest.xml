@@ -63,6 +63,23 @@
             android:exported="false"
             android:parentActivityName=".calendar.CalendarActivity"
             android:theme="@style/Theme.EduSphere.Calendar" />
+        <!-- Module Notes (AIT OUCHN Soufiane) -->
+        <activity
+            android:name=".notes.NotesActivity"
+            android:exported="false"
+            android:parentActivityName=".dashboard.DashboardActivity"
+            android:theme="@style/Theme.EduSphere.Calendar" />
+        <activity
+            android:name=".notes.NoteFormActivity"
+            android:exported="false"
+            android:parentActivityName=".notes.NotesActivity"
+            android:theme="@style/Theme.EduSphere.Calendar"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".notes.NoteDetailActivity"
+            android:exported="false"
+            android:parentActivityName=".notes.NotesActivity"
+            android:theme="@style/Theme.EduSphere.Calendar" />
         <!-- Module Focus (Nouhaila MARSI) -->
         <activity
             android:name=".focus.FocusActivity"
@@ -71,5 +88,4 @@
             android:parentActivityName=".dashboard.DashboardActivity"
             android:theme="@style/Theme.EduSphere" />
     </application>
-
 </manifest>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Projet : EduSphere
+Fichier : activity_note_detail.xml
+Description : Affichage des détails d'une note (titre, date, contenu, images).
+Responsable(s) :
+- AIT OUCHN Soufiane
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/note_detail_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/edu_background"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/note_detail_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/edu_background"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:navigationIconTint="@color/edu_text_primary"
+        app:title="@string/notes_detail_title"
+        app:titleCentered="true"
+        app:titleTextColor="@color/edu_text_primary" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/note_detail_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/edu_text_primary"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                tools:text="Java : Exceptions" />
+
+            <TextView
+                android:id="@+id/note_detail_date"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/edu_text_secondary"
+                android:textSize="13sp"
+                tools:text="Modifiée le 28 novembre 2026 à 16:40" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="12dp"
+                android:background="@color/edu_divider" />
+
+            <TextView
+                android:id="@+id/note_detail_content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="4dp"
+                android:textColor="@color/edu_text_primary"
+                android:textIsSelectable="true"
+                android:textSize="15sp"
+                tools:text="try / catch / finally. Exceptions vérifiées vs non vérifiées." />
+
+            <!-- Images de la note (remplies en Java à l'étape des images) -->
+            <LinearLayout
+                android:id="@+id/note_detail_images"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
