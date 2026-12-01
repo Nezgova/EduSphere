@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet      : EduSphere
+  Fichier     : bg_card_soft.xml
+  Description : Fond arrondi de la carte session et de l'onglet actif
+  Responsable(s) :
+   - Nouhaila MARSI
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#EDE9FE" />
+    <corners android:radius="16dp" />
+</shape>
