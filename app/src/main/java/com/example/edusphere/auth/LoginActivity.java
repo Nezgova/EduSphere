@@ -60,10 +60,6 @@ public class LoginActivity extends AppCompatActivity {
                 startActivity(new Intent(LoginActivity.this, RegisterActivity.class)));
 
         findViewById(R.id.login_forgot).setOnClickListener(v -> showForgotPasswordDialog());
-
-        // La connexion Google demande Firebase : prévue plus tard, seulement l'interface pour l'instant.
-        findViewById(R.id.login_google).setOnClickListener(v ->
-                Toast.makeText(this, R.string.coming_soon, Toast.LENGTH_SHORT).show());
     }
 
     /** Valide les champs puis vérifie le compte. S'arrête au premier problème trouvé. */

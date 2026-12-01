@@ -3,8 +3,8 @@
 Projet : EduSphere
 Fichier : activity_login.xml
 Description : Écran de connexion : logo, champs nom d'utilisateur et mot de passe,
-              lien « Mot de passe oublié ? », bouton de connexion, connexion Google
-              (bientôt) et lien vers l'inscription. Le ScrollView permet de faire
+              lien « Mot de passe oublié ? », bouton de connexion et lien vers
+              l'inscription. Le ScrollView permet de faire
               défiler le formulaire quand le clavier est ouvert ou en paysage.
 Responsable(s) :
 - Er-raqui Abdelouafi
@@ -93,40 +93,16 @@ Responsable(s) :
             android:layout_marginTop="8dp"
             android:text="@string/login_button" />
 
-        <!-- Séparateur « — ou — » : deux lignes qui se partagent l'espace avec layout_weight -->
-        <LinearLayout
+        <!-- Espace flexible : pousse le lien d'inscription vers le bas de l'écran -->
+        <View
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:layout_marginBottom="20dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <View
-                android:layout_width="0dp"
-                android:layout_height="1dp"
-                android:layout_weight="1"
-                android:background="@color/edu_divider" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:layout_marginEnd="12dp"
-                android:text="@string/login_or"
-                android:textColor="@color/edu_text_secondary" />
-
-            <View
-                android:layout_width="0dp"
-                android:layout_height="1dp"
-                android:layout_weight="1"
-                android:background="@color/edu_divider" />
-        </LinearLayout>
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:minHeight="24dp" />
 
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            style="@style/EduSphere.OutlinedButton"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
@@ -142,14 +118,5 @@ Responsable(s) :
                 style="@style/EduSphere.LinkText"
                 android:text="@string/login_go_register" />
         </LinearLayout>
-
-        <!-- Espace flexible : pousse le lien d'inscription vers le bas de l'écran -->
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:minHeight="24dp" />
-
-
     </LinearLayout>
 </ScrollView>

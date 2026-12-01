@@ -34,6 +34,7 @@ import com.example.edusphere.calendar.Task;
 import com.example.edusphere.calendar.TaskDetailActivity;
 import com.example.edusphere.calendar.TaskRepository;
 import com.example.edusphere.calendar.TaskType;
+import com.example.edusphere.focus.FocusActivity;
 import com.example.edusphere.profile.ProfileActivity;
 import com.google.android.material.appbar.MaterialToolbar;
 
@@ -88,8 +89,10 @@ public class DashboardActivity extends AppCompatActivity {
         // Accès rapide : un Intent explicite par module.
         findViewById(R.id.dashboard_tile_calendar).setOnClickListener(v -> openCalendar());
         findViewById(R.id.dashboard_tile_profile).setOnClickListener(v -> openProfile());
-        // Focus (Nouhaila) et Notes (Soufiane) : à relier quand leurs activités existeront.
-        findViewById(R.id.dashboard_tile_focus).setOnClickListener(v -> showComingSoon());
+        // Mode Focus (module de Nouhaila MARSI).
+        findViewById(R.id.dashboard_tile_focus).setOnClickListener(v ->
+                startActivity(new Intent(this, FocusActivity.class)));
+        // Notes (Soufiane) : à relier quand son activité existera.
         findViewById(R.id.dashboard_tile_notes).setOnClickListener(v -> showComingSoon());
     }
 

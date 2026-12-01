@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet      : EduSphere
+  Fichier     : bg_circle_primary.xml
+  Description : Fond violet du bouton Pause
+  Responsable(s) :
+   - Nouhaila MARSI
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="#6C4FD8" />
+</shape>

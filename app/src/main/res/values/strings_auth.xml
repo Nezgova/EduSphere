@@ -13,8 +13,6 @@ Responsable(s) :
     <string name="hint_password">Mot de passe</string>
     <string name="login_forgot">Mot de passe oublié ?</string>
     <string name="login_button">Se connecter</string>
-    <string name="login_or">ou</string>
-    <string name="login_google">Se connecter avec Google</string>
     <string name="login_no_account">Vous n\'avez pas de compte ?</string>
     <string name="login_go_register">S\'inscrire</string>
     <string name="login_failed">Nom d\'utilisateur ou mot de passe incorrect</string>
