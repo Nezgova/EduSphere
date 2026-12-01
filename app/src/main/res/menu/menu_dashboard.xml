@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Projet : EduSphere
+Fichier : menu_dashboard.xml
+Description : Options Menu du Tableau de bord : accès au profil (icône) et déconnexion
+Responsable(s) :
+- Er-raqui Abdelouafi
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- Affiché comme icône (avatar) dans la Toolbar -->
+    <item
+        android:id="@+id/action_profile"
+        android:icon="@drawable/ic_account_circle"
+        android:title="@string/menu_profile"
+        app:iconTint="@color/edu_primary"
+        app:showAsAction="always" />
+
+    <!-- Affiché dans le menu « ⋮ » -->
+    <item
+        android:id="@+id/action_logout"
+        android:icon="@drawable/ic_logout"
+        android:title="@string/menu_logout"
+        app:showAsAction="never" />
+</menu>

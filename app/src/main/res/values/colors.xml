@@ -19,6 +19,8 @@ Responsable(s) :
     <color name="edu_text_primary">#FF1F1D2B</color>
     <color name="edu_text_secondary">#FF6E6B80</color>
     <color name="edu_divider">#FFE6E4F0</color>
+    <!-- Couleur de la durée sélectionnée (page Focus) - Responsable : Nouhaila -->
+    <color name="edu_chip_selected">#FFDCD4F6</color>
     <color name="edu_danger">#FFE5484D</color>
 
     <!-- Couleurs des types de tâches (module Calendrier) -->

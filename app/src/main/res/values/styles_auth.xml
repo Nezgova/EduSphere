@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Projet : EduSphere
+Fichier : styles_auth.xml
+Description : Thème et styles réutilisables des écrans Connexion, Inscription, Tableau de bord et Profil
+Responsable(s) :
+- Er-raqui Abdelouafi
+-->
+<resources>
+
+    <!-- Thème des écrans : hérite du thème commun et applique la palette EduSphere
+         (comme Theme.EduSphere.Calendar). Utilisé aussi par AlertDialog. -->
+    <style name="Theme.EduSphere.Auth" parent="Theme.EduSphere">
+        <item name="colorPrimary">@color/edu_primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/edu_primary_light</item>
+        <item name="colorSecondary">@color/edu_primary</item>
+        <item name="colorAccent">@color/edu_primary</item>
+        <item name="android:windowBackground">@color/edu_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <!-- Champ de saisie avec contour arrondi, icône à gauche et message d'erreur intégré -->
+    <style name="EduSphere.InputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="boxBackgroundColor">@color/edu_surface</item>
+        <item name="boxStrokeColor">@color/edu_primary</item>
+        <item name="boxCornerRadiusTopStart">10dp</item>
+        <item name="boxCornerRadiusTopEnd">10dp</item>
+        <item name="boxCornerRadiusBottomStart">10dp</item>
+        <item name="boxCornerRadiusBottomEnd">10dp</item>
+        <item name="startIconTint">@color/edu_text_secondary</item>
+        <item name="endIconTint">@color/edu_text_secondary</item>
+    </style>
+
+    <!-- Bouton principal violet (Se connecter, S'inscrire, Enregistrer) -->
+    <style name="EduSphere.PrimaryButton" parent="Widget.Material3.Button">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">52dp</item>
+        <item name="android:layout_marginTop">20dp</item>
+        <item name="android:backgroundTint">@color/edu_primary</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">15sp</item>
+        <item name="cornerRadius">12dp</item>
+    </style>
+
+    <!-- Bouton secondaire à contour (Se connecter avec Google) -->
+    <style name="EduSphere.OutlinedButton" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">52dp</item>
+        <item name="android:textColor">@color/edu_text_primary</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="strokeColor">@color/edu_divider</item>
+        <item name="cornerRadius">12dp</item>
+    </style>
+
+    <!-- Texte cliquable violet (S'inscrire, Mot de passe oublié ?) -->
+    <style name="EduSphere.LinkText" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:padding">8dp</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:textColor">@color/edu_primary</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Titre d'écran (Connexion, Créer un compte) -->
+    <style name="EduSphere.ScreenTitle" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">32dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:textColor">@color/edu_text_primary</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Titre de section du tableau de bord (Prochaine échéance, Accès rapide) -->
+    <style name="EduSphere.SectionTitle" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">24dp</item>
+        <item name="android:layout_marginBottom">10dp</item>
+        <item name="android:textColor">@color/edu_text_primary</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Carte compteur (5 Tâches, 2 Examens, 3 Notes) : partage la largeur avec layout_weight -->
+    <style name="EduSphere.StatCard" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">4dp</item>
+        <item name="android:layout_marginEnd">4dp</item>
+        <item name="android:background">@drawable/bg_stat_card</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingBottom">14dp</item>
+    </style>
+
+    <style name="EduSphere.StatNumber" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/edu_primary</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="EduSphere.StatLabel" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/edu_text_primary</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <!-- Tuile de l'accès rapide, placée dans une TableRow (largeur partagée par layout_weight) -->
+    <style name="EduSphere.QuickTile" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">56dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_margin">6dp</item>
+        <item name="android:background">@drawable/bg_tile</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">12dp</item>
+    </style>
+
+    <style name="EduSphere.QuickTileIcon" parent="">
+        <item name="android:layout_width">22dp</item>
+        <item name="android:layout_height">22dp</item>
+        <item name="android:layout_marginEnd">10dp</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="EduSphere.QuickTileLabel" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

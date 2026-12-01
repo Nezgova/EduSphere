@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Projet : EduSphere
+Fichier : activity_profile.xml
+Description : Écran « Mon profil » : avatar avec badge appareil photo (FrameLayout :
+              superposition), nom d'utilisateur (lecture seule), nom complet et
+              email modifiables, bouton d'enregistrement et suppression du compte.
+Responsable(s) :
+- Er-raqui Abdelouafi
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/profile_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/edu_background"
+    android:orientation="vertical"
+    tools:context=".profile.ProfileActivity">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/profile_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/edu_background"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:navigationIconTint="@color/edu_text_primary"
+        app:title="@string/profile_title"
+        app:titleTextColor="@color/edu_text_primary" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingStart="24dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="24dp">
+
+            <!-- FrameLayout : les deux images se superposent. La dernière déclarée
+                 (le badge) est dessinée au-dessus, en bas à droite (layout_gravity). -->
+            <FrameLayout
+                android:layout_width="112dp"
+                android:layout_height="112dp"
+                android:layout_marginTop="8dp">
+
+                <ImageView
+                    android:id="@+id/profile_avatar"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_avatar_circle"
+                    android:contentDescription="@string/profile_avatar"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_account_circle"
+                    app:tint="@color/edu_primary" />
+
+                <ImageView
+                    android:id="@+id/profile_change_photo"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_gravity="bottom|end"
+                    android:background="@drawable/bg_badge_circle"
+                    android:contentDescription="@string/profile_change_photo"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_camera"
+                    app:tint="@color/white" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/profile_display_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="8dp"
+                android:textColor="@color/edu_text_primary"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                tools:text="Mohamed Nezhari" />
+
+            <!-- Le nom d'utilisateur sert d'identifiant : affiché mais non modifiable -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/profile_username_layout"
+                style="@style/EduSphere.InputLayout"
+                android:enabled="false"
+                android:hint="@string/hint_username"
+                app:startIconDrawable="@drawable/ic_person">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/profile_username"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/profile_full_name_layout"
+                style="@style/EduSphere.InputLayout"
+                android:hint="@string/hint_full_name"
+                app:startIconDrawable="@drawable/ic_person">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/profile_full_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:imeOptions="actionNext"
+                    android:inputType="textPersonName|textCapWords"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/profile_email_layout"
+                style="@style/EduSphere.InputLayout"
+                android:hint="@string/hint_email"
+                app:startIconDrawable="@drawable/ic_email">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/profile_email"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:imeOptions="actionDone"
+                    android:inputType="textEmailAddress"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/profile_save"
+                style="@style/EduSphere.PrimaryButton"
+                android:layout_marginTop="28dp"
+                android:text="@string/profile_save" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/profile_delete"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/profile_delete"
+                android:textAllCaps="false"
+                android:textColor="@color/edu_danger" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

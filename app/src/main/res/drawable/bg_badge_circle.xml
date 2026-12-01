@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Projet : EduSphere
+Fichier : bg_badge_circle.xml
+Description : Forme (shape) : petit cercle violet à bord blanc (badge appareil photo)
+Responsable(s) :
+- Er-raqui Abdelouafi
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <solid android:color="@color/edu_primary" />
+    <stroke android:width="2dp" android:color="@color/white" />
+</shape>

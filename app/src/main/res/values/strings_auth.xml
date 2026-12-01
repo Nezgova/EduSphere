@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Projet : EduSphere
+Fichier : strings_auth.xml
+Description : Textes des modules Connexion / Inscription, Tableau de bord et Profil
+Responsable(s) :
+- Er-raqui Abdelouafi
+-->
+<resources>
+    <!-- ===== Connexion ===== -->
+    <string name="login_title">Connexion</string>
+    <string name="hint_username">Nom d\'utilisateur</string>
+    <string name="hint_password">Mot de passe</string>
+    <string name="login_forgot">Mot de passe oublié ?</string>
+    <string name="login_button">Se connecter</string>
+    <string name="login_no_account">Vous n\'avez pas de compte ?</string>
+    <string name="login_go_register">S\'inscrire</string>
+    <string name="login_failed">Nom d\'utilisateur ou mot de passe incorrect</string>
+    <string name="login_forgot_title">Mot de passe oublié</string>
+    <string name="login_forgot_message">La réinitialisation par email arrivera avec la connexion au serveur. En attendant, créez un nouveau compte ou utilisez le compte de démonstration (demo / 123456).</string>
+    <string name="coming_soon">Bientôt disponible</string>
+
+    <!-- ===== Inscription ===== -->
+    <string name="register_title">Créer un compte</string>
+    <string name="hint_email_optional">Email (optionnel)</string>
+    <string name="hint_password_confirm">Confirmer le mot de passe</string>
+    <string name="register_button">S\'inscrire</string>
+    <string name="register_have_account">Vous avez déjà un compte ?</string>
+    <string name="register_go_login">Se connecter</string>
+    <string name="register_success">Compte créé ! Vous pouvez vous connecter.</string>
+
+    <!-- ===== Messages de validation ===== -->
+    <string name="error_required">Ce champ est obligatoire</string>
+    <string name="error_password_short">Au moins %1$d caractères</string>
+    <string name="error_password_mismatch">Les mots de passe ne correspondent pas</string>
+    <string name="error_email_invalid">Adresse email invalide</string>
+    <string name="error_username_taken">Ce nom d\'utilisateur est déjà pris</string>
+    <string name="error_username_spaces">Pas d\'espaces dans le nom d\'utilisateur</string>
+
+    <!-- ===== Tableau de bord ===== -->
+    <string name="dashboard_title">Tableau de bord</string>
+    <string name="dashboard_greeting">Salut, %1$s 👋</string>
+    <string name="dashboard_subtitle">Prêt(e) à être productif(ve) aujourd\'hui ?</string>
+    <string name="dashboard_tasks">Tâches</string>
+    <string name="dashboard_exams">Examens</string>
+    <string name="dashboard_notes">Notes</string>
+    <string name="dashboard_next_deadline">Prochaine échéance</string>
+    <string name="dashboard_no_deadline">Aucune échéance à venir</string>
+    <string name="dashboard_no_deadline_hint">Ajoutez une tâche dans le calendrier</string>
+    <string name="dashboard_quick_access">Accès rapide</string>
+    <string name="dashboard_calendar">Calendrier</string>
+    <string name="dashboard_focus">Focus</string>
+    <string name="dashboard_profile">Profil</string>
+    <string name="dashboard_opened_from">Ouvert depuis le tableau de bord</string>
+    <string name="menu_profile">Profil</string>
+    <string name="menu_logout">Déconnexion</string>
+    <string name="logout_title">Se déconnecter ?</string>
+    <string name="logout_message">Vous devrez saisir à nouveau vos identifiants.</string>
+    <string name="logout_confirm">Se déconnecter</string>
+
+    <!-- ===== Profil ===== -->
+    <string name="profile_title">Mon profil</string>
+    <string name="hint_full_name">Nom complet</string>
+    <string name="hint_email">Email</string>
+    <string name="profile_save">Enregistrer les modifications</string>
+    <string name="profile_delete">Supprimer mon compte</string>
+    <string name="profile_save_title">Enregistrer les modifications ?</string>
+    <string name="profile_save_message">Votre nom complet et votre email seront mis à jour.</string>
+    <string name="profile_save_confirm">Enregistrer</string>
+    <string name="profile_saved">Profil mis à jour</string>
+    <string name="profile_delete_title">Supprimer le compte ?</string>
+    <string name="profile_delete_message">Le compte « %1$s » sera supprimé définitivement.</string>
+    <string name="profile_deleted">Compte supprimé</string>
+    <string name="profile_not_found">Utilisateur introuvable</string>
+    <string name="profile_change_photo">Changer la photo de profil</string>
+    <string name="profile_avatar">Photo de profil</string>
+</resources>

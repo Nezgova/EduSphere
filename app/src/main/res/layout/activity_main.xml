@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
 Projet : EduSphere
 Fichier : activity_main.xml
 Description : Écran principal (temporaire). Contient pour l'instant un bouton
@@ -7,9 +8,12 @@ Description : Écran principal (temporaire). Contient pour l'instant un bouton
 Responsable(s) :
 - Er-raqui Abdelouafi
 - Mohamed Nezhari (bouton d'accès au Calendrier)
+- Nouhaila MARSI (bouton d'accès au Mode Focus)
 - AIT OUCHN Soufiane (bouton d'accès aux Notes)
 -->
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
@@ -17,6 +21,7 @@ Responsable(s) :
     android:layout_height="match_parent"
     tools:context=".MainActivity">
 
+    <!-- Bouton Calendrier (Mohamed Nezhari) -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/button_open_calendar"
         android:layout_width="wrap_content"
@@ -33,8 +38,24 @@ Responsable(s) :
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
+    <!-- Bouton Mode Focus (Nouhaila MARSI) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/button_open_focus"
+        android:layout_width="wrap_content"
+        android:layout_height="56dp"
+        android:layout_marginTop="16dp"
+        android:backgroundTint="@color/edu_primary"
+        android:paddingHorizontal="24dp"
+        android:text="Mode Focus"
+        android:textColor="@color/white"
+        app:cornerRadius="14dp"
+        app:icon="@drawable/ic_nav_focus"
+        app:iconTint="@color/white"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/button_open_calendar" />
 
-    <!-- Accès au module Notes (AIT OUCHN Soufiane) -->
+    <!-- Bouton Notes (AIT OUCHN Soufiane) -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/button_open_notes"
         android:layout_width="wrap_content"
@@ -49,6 +70,6 @@ Responsable(s) :
         app:iconTint="@color/white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/button_open_calendar" />
+        app:layout_constraintTop_toBottomOf="@id/button_open_focus" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
