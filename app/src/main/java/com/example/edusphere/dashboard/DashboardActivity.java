@@ -15,7 +15,6 @@ import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AlertDialog;
@@ -35,6 +34,8 @@ import com.example.edusphere.calendar.TaskDetailActivity;
 import com.example.edusphere.calendar.TaskRepository;
 import com.example.edusphere.calendar.TaskType;
 import com.example.edusphere.focus.FocusActivity;
+import com.example.edusphere.notes.NoteRepository;
+import com.example.edusphere.notes.NotesActivity;
 import com.example.edusphere.profile.ProfileActivity;
 import com.google.android.material.appbar.MaterialToolbar;
 
@@ -92,8 +93,9 @@ public class DashboardActivity extends AppCompatActivity {
         // Mode Focus (module de Nouhaila MARSI).
         findViewById(R.id.dashboard_tile_focus).setOnClickListener(v ->
                 startActivity(new Intent(this, FocusActivity.class)));
-        // Notes (Soufiane) : à relier quand son activité existera.
-        findViewById(R.id.dashboard_tile_notes).setOnClickListener(v -> showComingSoon());
+        // Notes (module de AIT OUCHN Soufiane) : Intent explicite vers NotesActivity.
+        findViewById(R.id.dashboard_tile_notes).setOnClickListener(v ->
+                startActivity(new Intent(this, NotesActivity.class)));
     }
 
     /**
@@ -129,8 +131,8 @@ public class DashboardActivity extends AppCompatActivity {
         }
         countTasks.setText(String.valueOf(tasks.size()));
         countExams.setText(String.valueOf(exams));
-        // Module Notes pas encore disponible : 0 en attendant une méthode de comptage.
-        countNotes.setText(String.valueOf(0));
+        // Nombre de notes du module Notes (NoteRepository, même principe que TaskRepository).
+        countNotes.setText(String.valueOf(NoteRepository.getInstance().getAll().size()));
     }
 
     private void refreshNextDeadline() {
@@ -171,10 +173,6 @@ public class DashboardActivity extends AppCompatActivity {
         Intent intent = new Intent(this, ProfileActivity.class);
         intent.putExtra(ProfileActivity.EXTRA_USERNAME, username);
         startActivity(intent);
-    }
-
-    private void showComingSoon() {
-        Toast.makeText(this, R.string.coming_soon, Toast.LENGTH_SHORT).show();
     }
 
     // ---------------------------------------------------------------- Options Menu

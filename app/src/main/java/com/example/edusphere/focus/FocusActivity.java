@@ -22,6 +22,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.edusphere.R;
 import com.example.edusphere.calendar.CalendarActivity;
+import com.example.edusphere.notes.NotesActivity;
 
 import java.util.Locale;
 
@@ -127,7 +128,7 @@ public class FocusActivity extends AppCompatActivity {
         findViewById(R.id.navCalendar).setOnClickListener(v ->
                 startActivity(new Intent(this, CalendarActivity.class)));
         findViewById(R.id.navNotes).setOnClickListener(v ->
-                Toast.makeText(this, R.string.coming_soon, Toast.LENGTH_SHORT).show());
+                startActivity(new Intent(this, NotesActivity.class)));
     }
 
     private void setDuration(int minutes) {
