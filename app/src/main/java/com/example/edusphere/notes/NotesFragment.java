@@ -1,7 +1,7 @@
 /*
  * Projet : EduSphere
  * Fichier : NotesFragment.java
- * Description : Écran liste des notes : affiche les notes fictives dans une
+ * Description : Écran liste des notes : affiche les notes enregistrées dans une
  *               ListView (ArrayAdapter), avec recherche et bouton d'ajout.
  * Responsable(s) :
  * - AIT OUCHN Soufiane
@@ -84,7 +84,7 @@ public class NotesFragment extends Fragment {
 
     private void refreshList() {
         String query = searchField.getText().toString().trim();
-        NoteRepository repo = NoteRepository.getInstance();
+        NoteRepository repo = NoteRepository.getInstance(requireContext());
 
         displayedNotes.clear();
         displayedNotes.addAll(query.isEmpty() ? repo.getAll() : repo.search(query));
@@ -131,7 +131,7 @@ public class NotesFragment extends Fragment {
                 .setMessage(getString(R.string.notes_delete_message, note.getTitle()))
                 .setNegativeButton(R.string.notes_cancel, null)
                 .setPositiveButton(R.string.notes_menu_delete, (dialog, which) -> {
-                    NoteRepository.getInstance().delete(note);
+                    NoteRepository.getInstance(requireContext()).delete(note);
                     refreshList(); // la note disparaît tout de suite de la liste
                     Toast.makeText(requireContext(), R.string.notes_deleted,
                             Toast.LENGTH_SHORT).show();

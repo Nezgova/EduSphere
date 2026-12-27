@@ -23,7 +23,6 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import android.net.Uri;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 
@@ -62,7 +61,7 @@ public class NoteDetailActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        note = NoteRepository.getInstance().getById(noteId);
+        note = NoteRepository.getInstance(this).getById(noteId);
         if (note == null) {
             finish(); // la note n'existe plus
             return;
@@ -100,7 +99,7 @@ public class NoteDetailActivity extends AppCompatActivity {
             image.setLayoutParams(params);
             image.setScaleType(ImageView.ScaleType.CENTER_CROP);
             image.setContentDescription(getString(R.string.notes_image_desc));
-            image.setImageURI(Uri.parse(uri));
+            NoteFormActivity.loadImage(image, uri);
             container.addView(image);
         }
     }
@@ -137,7 +136,7 @@ public class NoteDetailActivity extends AppCompatActivity {
                 .setMessage(getString(R.string.notes_delete_message, note.getTitle()))
                 .setNegativeButton(R.string.notes_cancel, null)
                 .setPositiveButton(R.string.notes_menu_delete, (dialog, which) -> {
-                    NoteRepository.getInstance().delete(note);
+                    NoteRepository.getInstance(this).delete(note);
                     Toast.makeText(this, R.string.notes_deleted, Toast.LENGTH_SHORT).show();
                     finish(); // retour à la liste
                 })

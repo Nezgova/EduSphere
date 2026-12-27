@@ -132,7 +132,7 @@ public class DashboardActivity extends AppCompatActivity {
         countTasks.setText(String.valueOf(tasks.size()));
         countExams.setText(String.valueOf(exams));
         // Nombre de notes du module Notes (NoteRepository, même principe que TaskRepository).
-        countNotes.setText(String.valueOf(NoteRepository.getInstance().getAll().size()));
+        countNotes.setText(String.valueOf(NoteRepository.getInstance(this).count()));
     }
 
     private void refreshNextDeadline() {
