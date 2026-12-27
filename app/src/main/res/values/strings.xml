@@ -115,7 +115,6 @@ Responsable(s) :
     <string name="notes_subtitle_text">%1$s · Texte</string>
     <string name="notes_subtitle_images">%1$s · %2$d image(s)</string>
 
-    <string name="notes_coming_soon">Bientôt disponible</string>
     <string name="open_notes">Ouvrir les notes</string>
 
     <string name="notes_new">Nouvelle note</string>

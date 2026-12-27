@@ -1,12 +1,18 @@
 /*
  * Projet : EduSphere
  * Fichier : NoteRepository.java
- * Description : Liste des notes en mémoire (données fictives pour le TP).
- *               Sera remplacée plus tard par une base de données.
+ * Description : Accès aux notes pour les écrans (Liste, Formulaire, Détails,
+ *               Dashboard). Utilise le DAO Room : les notes restent enregistrées
+ *               après la fermeture de l'application. Des notes de démonstration
+ *               sont ajoutées si la table est vide.
  * Responsable(s) :
  * - AIT OUCHN Soufiane
  */
 package com.example.edusphere.notes;
+
+import android.content.Context;
+
+import com.example.edusphere.data.AppDataBase;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,17 +21,19 @@ public final class NoteRepository {
 
     private static NoteRepository instance;
 
-    private final List<Note> notes = new ArrayList<>();
-    private int nextId = 1;
+    private final NoteDao dao;
 
-    private NoteRepository() {
-        addDemoNotes();
+    private NoteRepository(Context context) {
+        dao = AppDataBase.getInstance(context).noteDao();
+        if (dao.compter() == 0) {
+            addDemoNotes();
+        }
     }
 
-    /** Une seule liste partagée par tous les écrans des Notes. */
-    public static synchronized NoteRepository getInstance() {
+    /** Une seule instance partagée par tous les écrans. */
+    public static synchronized NoteRepository getInstance(Context context) {
         if (instance == null) {
-            instance = new NoteRepository();
+            instance = new NoteRepository(context);
         }
         return instance;
     }
@@ -33,23 +41,25 @@ public final class NoteRepository {
     // ------------------------------------------------------------ lecture
 
     public List<Note> getAll() {
-        return new ArrayList<>(notes);
+        return dao.consulter();
+    }
+
+    public int count() {
+        return dao.compter();
     }
 
     public Note getById(int id) {
-        for (Note n : notes) {
-            if (n.getId() == id) {
-                return n;
-            }
-        }
-        return null;
+        return dao.trouverParId(id);
     }
 
-    /** Notes dont le titre ou le contenu contient le texte cherché. */
+    /**
+     * Notes dont le titre ou le contenu contient le texte cherché. Filtre en Java
+     * car LIKE (SQLite) distingue les majuscules accentuées (« é » et « É »).
+     */
     public List<Note> search(String text) {
         String q = text.toLowerCase();
         List<Note> result = new ArrayList<>();
-        for (Note n : notes) {
+        for (Note n : getAll()) {
             if (n.getTitle().toLowerCase().contains(q)
                     || n.getContent().toLowerCase().contains(q)) {
                 result.add(n);
@@ -60,35 +70,37 @@ public final class NoteRepository {
 
     // ------------------------------------------------------- modification
 
-    public Note add(String title, String content) {
-        Note note = new Note(nextId++, title, content, System.currentTimeMillis());
-        notes.add(0, note); // la plus récente en haut
-        return note;
+    public void add(String title, String content, List<String> imageUris) {
+        Note note = new Note(title, content, System.currentTimeMillis());
+        note.setImageUris(imageUris);
+        dao.ajouter(note);
     }
 
-    public void update(Note note, String title, String content) {
+    public void update(Note note, String title, String content, List<String> imageUris) {
         note.setTitle(title);
         note.setContent(content);
+        note.setImageUris(imageUris);
         note.setUpdatedAt(System.currentTimeMillis());
+        dao.modifier(note);
     }
 
     public void delete(Note note) {
-        notes.remove(note);
+        dao.supprimer(note);
     }
 
-    // ------------------------------------------------- données fictives
+    // -------------------------------------------- données de démonstration
 
     private void addDemoNotes() {
         long now = System.currentTimeMillis();
         long day = 24L * 60 * 60 * 1000;
 
-        notes.add(new Note(nextId++, "Résumé — Réseaux",
+        dao.ajouter(new Note("Résumé — Réseaux",
                 "Modèle OSI : 7 couches. TCP = fiable, UDP = rapide.", now));
-        notes.add(new Note(nextId++, "Java : Exceptions",
+        dao.ajouter(new Note("Java : Exceptions",
                 "try / catch / finally. Exceptions vérifiées vs non vérifiées.", now - day));
-        notes.add(new Note(nextId++, "Bases de données — SQL",
+        dao.ajouter(new Note("Bases de données — SQL",
                 "SELECT, INSERT, UPDATE, DELETE. Jointures : INNER, LEFT, RIGHT.", now - 3 * day));
-        notes.add(new Note(nextId++, "Idées pour le projet",
+        dao.ajouter(new Note("Idées pour le projet",
                 "Ajouter des favoris et une recherche dans les notes.", now - 7 * day));
     }
 }

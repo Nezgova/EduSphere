@@ -77,7 +77,7 @@ public class NoteFormActivity extends AppCompatActivity {
 
         // Récupérer la donnée envoyée par la liste (-1 si aucune = nouvelle note)
         int noteId = getIntent().getIntExtra(EXTRA_NOTE_ID, -1);
-        noteToEdit = NoteRepository.getInstance().getById(noteId);
+        noteToEdit = NoteRepository.getInstance(this).getById(noteId);
 
         if (noteToEdit != null) {
             toolbar.setTitle(R.string.notes_edit);
@@ -141,7 +141,7 @@ public class NoteFormActivity extends AppCompatActivity {
             image.setScaleType(ImageView.ScaleType.CENTER_CROP);
             image.setBackgroundResource(R.drawable.bg_input);
             image.setContentDescription(getString(R.string.notes_image_desc));
-            image.setImageURI(Uri.parse(uri));
+            loadImage(image, uri);
             image.setOnClickListener(v -> confirmRemoveImage(uri));
             imagesContainer.addView(image);
         }
@@ -170,20 +170,25 @@ public class NoteFormActivity extends AppCompatActivity {
             return;
         }
 
-        NoteRepository repo = NoteRepository.getInstance();
-        Note note;
+        // Enregistrer la note et ses images dans la base de données
+        NoteRepository repo = NoteRepository.getInstance(this);
         if (noteToEdit == null) {
-            note = repo.add(title, content);
+            repo.add(title, content, selectedImages);
         } else {
-            repo.update(noteToEdit, title, content);
-            note = noteToEdit;
+            repo.update(noteToEdit, title, content, selectedImages);
         }
-        // Enregistrer les images choisies dans la note
-        note.getImageUris().clear();
-        note.getImageUris().addAll(selectedImages);
 
         Toast.makeText(this, R.string.notes_saved, Toast.LENGTH_SHORT).show();
         finish(); // retour à l'écran précédent, qui se met à jour dans onResume()
+    }
+
+    /** Affiche une image ; laisse le cadre vide si elle n'est plus accessible. */
+    static void loadImage(ImageView view, String uri) {
+        try {
+            view.setImageURI(Uri.parse(uri));
+        } catch (SecurityException e) {
+            view.setImageDrawable(null);
+        }
     }
 
     /** Convertit des dp en pixels (taille identique sur tous les écrans). */
