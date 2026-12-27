@@ -83,7 +83,7 @@ public class CalendarActivity extends AppCompatActivity {
             return insets;
         });
 
-        repository = TaskRepository.getInstance();
+        repository = TaskRepository.getInstance(this);
 
         // Toolbar utilisée comme ActionBar (thème NoActionBar), avec bouton retour.
         Toolbar toolbar = findViewById(R.id.calendar_toolbar);

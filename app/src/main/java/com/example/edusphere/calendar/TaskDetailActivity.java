@@ -33,12 +33,13 @@ public class TaskDetailActivity extends AppCompatActivity {
     public static final String EXTRA_TASK_ID = "com.example.edusphere.calendar.EXTRA_DETAIL_TASK_ID";
     public static final String EXTRA_TASK_TITLE = "com.example.edusphere.calendar.EXTRA_DETAIL_TASK_TITLE";
 
-    private final TaskRepository repository = TaskRepository.getInstance();
+    private TaskRepository repository;
     private int taskId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        repository = TaskRepository.getInstance(this);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_task_detail);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.detail_root), (v, insets) -> {

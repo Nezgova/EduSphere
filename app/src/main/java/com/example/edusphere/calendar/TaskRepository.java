@@ -1,66 +1,60 @@
 /*
  * Projet : EduSphere
  * Fichier : TaskRepository.java
- * Description : Stockage en mémoire (données fictives) des tâches du planning.
- *               Remplacé plus tard par la base de données ; pour le TP UI les
- *               données vivent tant que l'application est ouverte.
+ * Description : Accès aux tâches du planning pour les écrans (Calendrier,
+ *               Formulaire, Détails, Dashboard). Utilise le DAO Room : les
+ *               tâches sont enregistrées dans la base et restent après la
+ *               fermeture de l'application. Données de démonstration ajoutées
+ *               au premier lancement.
  * Responsable(s) :
  * - Mohamed Nezhari
  */
 package com.example.edusphere.calendar;
 
+import android.content.Context;
+
+import com.example.edusphere.data.AppDataBase;
+
 import java.util.ArrayList;
 import java.util.Calendar;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.List;
 
 public final class TaskRepository {
 
     private static TaskRepository instance;
 
-    private final List<Task> tasks = new ArrayList<>();
-    private int nextId = 1;
+    private final TaskDao dao;
 
-    private TaskRepository() {
-        seedDemoData();
+    private TaskRepository(Context context) {
+        dao = AppDataBase.getInstance(context).taskDao();
+        // Premier lancement : la table est vide, on ajoute les données de démonstration.
+        if (dao.compter() == 0) {
+            seedDemoData();
+        }
     }
 
-    /** Une seule liste partagée par tous les écrans (Calendrier, Formulaire, Détails). */
-    public static synchronized TaskRepository getInstance() {
+    /** Une seule instance partagée par tous les écrans. */
+    public static TaskRepository getInstance(Context context) {
         if (instance == null) {
-            instance = new TaskRepository();
+            instance = new TaskRepository(context);
         }
         return instance;
     }
 
     // ---------------------------------------------------------------- lecture
 
+    /** Toutes les tâches, triées par date. */
     public List<Task> getAll() {
-        List<Task> copy = new ArrayList<>(tasks);
-        sortByDate(copy);
-        return copy;
+        return dao.consulter();
     }
 
-    /** Tâches d'un jour précis, triées par heure. */
+    /** Tâches d'un jour précis (de minuit à minuit), triées par heure. */
     public List<Task> getForDay(Calendar day) {
-        List<Task> result = new ArrayList<>();
-        for (Task t : tasks) {
-            if (t.isOnDay(day)) {
-                result.add(t);
-            }
-        }
-        sortByDate(result);
-        return result;
+        return dao.consulterEntre(startOf(day), startOfNextDay(day));
     }
 
     public boolean hasTasksOn(Calendar day) {
-        for (Task t : tasks) {
-            if (t.isOnDay(day)) {
-                return true;
-            }
-        }
-        return false;
+        return dao.compterEntre(startOf(day), startOfNextDay(day)) > 0;
     }
 
     /** Tâches à venir (à partir de maintenant), limitées à {@code max} éléments. */
@@ -80,33 +74,41 @@ public final class TaskRepository {
     }
 
     public Task findById(int id) {
-        for (Task t : tasks) {
-            if (t.getId() == id) {
-                return t;
-            }
-        }
-        return null;
+        return dao.trouverParId(id);
     }
 
     // ---------------------------------------------------------- modification
 
     public Task add(String title, String description, TaskType type,
                     long dateTimeMillis, long deadlineMillis, int reminderIndex) {
-        Task task = new Task(nextId++, title, description, type,
+        Task task = new Task(title, description, type,
                 dateTimeMillis, deadlineMillis, reminderIndex);
-        tasks.add(task);
+        long id = dao.ajouter(task);
+        task.setId((int) id);
         return task;
     }
 
+    public boolean update(Task task) {
+        return dao.modifier(task) > 0;
+    }
+
     public boolean delete(int id) {
-        Task t = findById(id);
-        return t != null && tasks.remove(t);
+        Task task = dao.trouverParId(id);
+        return task != null && dao.supprimer(task) > 0;
     }
 
     // ------------------------------------------------------------- utilitaires
 
-    private static void sortByDate(List<Task> list) {
-        Collections.sort(list, Comparator.comparingLong(Task::getDateTimeMillis));
+    /** Minuit du jour donné, en millisecondes. */
+    private static long startOf(Calendar day) {
+        return DateFormats.startOfDay(day).getTimeInMillis();
+    }
+
+    /** Minuit du lendemain (fin exclue de l'intervalle). */
+    private static long startOfNextDay(Calendar day) {
+        Calendar next = DateFormats.startOfDay(day);
+        next.add(Calendar.DAY_OF_MONTH, 1);
+        return next.getTimeInMillis();
     }
 
     /** Construit une date relative à aujourd'hui : décalage en jours + heure:minute. */

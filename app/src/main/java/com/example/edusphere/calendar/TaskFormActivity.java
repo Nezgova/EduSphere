@@ -52,7 +52,7 @@ public class TaskFormActivity extends AppCompatActivity {
     private static final String STATE_DEADLINE = "state_deadline";
     private static final long FAKE_LISTENING_MS = 1600L;
 
-    private final TaskRepository repository = TaskRepository.getInstance();
+    private TaskRepository repository;
     private final Handler handler = new Handler(Looper.getMainLooper());
 
     /** Tâche en cours de modification, ou null pour un ajout. */
@@ -86,6 +86,7 @@ public class TaskFormActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        repository = TaskRepository.getInstance(this);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_task_form);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.form_root), (v, insets) -> {
@@ -344,6 +345,8 @@ public class TaskFormActivity extends AppCompatActivity {
             editingTask.setDateTimeMillis(when);
             editingTask.setDeadlineMillis(due);
             editingTask.setReminderIndex(reminder);
+            // Enregistre les modifications dans la base (@Update).
+            repository.update(editingTask);
             message = getString(R.string.form_updated);
         }
         if (reminder != Task.NO_REMINDER) {

@@ -122,7 +122,7 @@ public class DashboardActivity extends AppCompatActivity {
 
     /** Compteurs calculés à partir des données du module Calendrier (TaskRepository). */
     private void refreshCounters() {
-        List<Task> tasks = TaskRepository.getInstance().getAll();
+        List<Task> tasks = TaskRepository.getInstance(this).getAll();
         int exams = 0;
         for (Task task : tasks) {
             if (task.getType() == TaskType.EXAMEN) {
@@ -136,7 +136,7 @@ public class DashboardActivity extends AppCompatActivity {
     }
 
     private void refreshNextDeadline() {
-        List<Task> upcoming = TaskRepository.getInstance().getUpcoming(1);
+        List<Task> upcoming = TaskRepository.getInstance(this).getUpcoming(1);
         if (upcoming.isEmpty()) {
             nextTask = null;
             nextTitle.setText(R.string.dashboard_no_deadline);
