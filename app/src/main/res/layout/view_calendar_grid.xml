@@ -2,7 +2,7 @@
 <!--
 Projet : EduSphere
 Fichier : view_calendar_grid.xml
-Description : Partie haute du calendrier : sélecteur Mois/Semaine/Jour (RadioGroup), navigation précédent/suivant et grille des jours (TableLayout). Incluse dans fragment_calendar.xml (portrait et paysage).
+Description : Partie haute du calendrier : sélecteur Mois/Semaine/Jour (RadioGroup), navigation précédent/suivant et grille des jours (TableLayout). Incluse dans activity_calendar.xml (portrait et paysage).
 Responsable(s) :
 - Mohamed Nezhari
 -->

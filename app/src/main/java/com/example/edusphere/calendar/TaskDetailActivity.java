@@ -20,13 +20,13 @@ import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.edusphere.R;
-import com.google.android.material.appbar.MaterialToolbar;
 
 public class TaskDetailActivity extends AppCompatActivity {
 
@@ -51,8 +51,10 @@ public class TaskDetailActivity extends AppCompatActivity {
         taskId = getIntent().getIntExtra(EXTRA_TASK_ID, -1);
         String titleFromIntent = getIntent().getStringExtra(EXTRA_TASK_TITLE);
 
-        MaterialToolbar toolbar = findViewById(R.id.detail_toolbar);
-        toolbar.setNavigationOnClickListener(v -> finish());
+        // Toolbar utilisée comme ActionBar, avec bouton retour.
+        Toolbar toolbar = findViewById(R.id.detail_toolbar);
+        setSupportActionBar(toolbar);
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         TextView titleView = findViewById(R.id.detail_title);
         titleView.setText(titleFromIntent);
 
@@ -62,6 +64,13 @@ public class TaskDetailActivity extends AppCompatActivity {
             startActivity(intent);
         });
         findViewById(R.id.detail_delete).setOnClickListener(v -> confirmDelete());
+    }
+
+    /** Flèche retour de la Toolbar : ferme l'écran. */
+    @Override
+    public boolean onSupportNavigateUp() {
+        finish();
+        return true;
     }
 
     /** Rechargé à chaque retour, pour afficher les modifications faites dans le formulaire. */

@@ -31,12 +31,12 @@ import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.edusphere.R;
-import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 
 import java.util.Calendar;
@@ -95,6 +95,11 @@ public class TaskFormActivity extends AppCompatActivity {
             return insets;
         });
 
+        // Toolbar utilisée comme ActionBar, avec bouton retour.
+        Toolbar toolbar = findViewById(R.id.form_toolbar);
+        setSupportActionBar(toolbar);
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+
         bindViews();
         setupSpinners();
         loadInitialValues(savedInstanceState);
@@ -150,7 +155,6 @@ public class TaskFormActivity extends AppCompatActivity {
     }
 
     private void loadInitialValues(Bundle savedInstanceState) {
-        MaterialToolbar toolbar = findViewById(R.id.form_toolbar);
         MaterialButton submit = findViewById(R.id.form_submit);
 
         int taskId = getIntent().getIntExtra(EXTRA_TASK_ID, -1);
@@ -158,7 +162,7 @@ public class TaskFormActivity extends AppCompatActivity {
 
         if (editingTask != null) {
             // Mode modification : on remplit le formulaire avec la tâche existante.
-            toolbar.setTitle(R.string.form_title_edit);
+            getSupportActionBar().setTitle(R.string.form_title_edit);
             submit.setText(R.string.form_save);
             if (savedInstanceState == null) {
                 titleInput.setText(editingTask.getTitle());
@@ -201,10 +205,7 @@ public class TaskFormActivity extends AppCompatActivity {
     }
 
     private void setupListeners() {
-        MaterialToolbar toolbar = findViewById(R.id.form_toolbar);
-        toolbar.setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
-
-        // Retour (Toolbar, bouton système ou Annuler) : confirmation si des données seraient perdues.
+        // Bouton Retour du téléphone : même confirmation que la flèche et « Annuler ».
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
@@ -353,6 +354,13 @@ public class TaskFormActivity extends AppCompatActivity {
 
         // Le calendrier se rafraîchit dans son onResume().
         finish();
+    }
+
+    /** Flèche retour de la Toolbar : confirmation avant de quitter. */
+    @Override
+    public boolean onSupportNavigateUp() {
+        confirmLeave();
+        return true;
     }
 
     /** AlertDialog de confirmation avant de quitter si des données ont été saisies. */
