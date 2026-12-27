@@ -76,7 +76,7 @@ Responsable(s) :
     </LinearLayout>
 
     <!-- Grille des jours : la ligne d'en-tête L M M J V S D et les semaines
-         sont ajoutées dynamiquement par CalendarFragment. -->
+         sont ajoutées dynamiquement par CalendarActivity (buildGrid). -->
     <TableLayout
         android:id="@+id/calendar_table"
         android:layout_width="match_parent"
