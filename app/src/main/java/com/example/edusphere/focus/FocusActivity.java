@@ -2,6 +2,7 @@
  * Projet      : EduSphere
  * Fichier     : FocusActivity.java
  * Description : Mode Focus - minuteur de concentration
+ *               et historique des sessions avec Room
  * Responsable(s) :
  *  - Nouhaila MARSI
  */
@@ -10,6 +11,7 @@ package com.example.edusphere.focus;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.CountDownTimer;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageButton;
@@ -19,12 +21,18 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AlertDialog;
 
 import com.example.edusphere.R;
 import com.example.edusphere.calendar.CalendarActivity;
 import com.example.edusphere.notes.NotesActivity;
+import com.example.edusphere.data.AppDataBase;
 
 import java.util.Locale;
+import java.util.Calendar;
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class FocusActivity extends AppCompatActivity {
 
@@ -41,11 +49,17 @@ public class FocusActivity extends AppCompatActivity {
 
     private CountDownTimer timer;
 
+    // Base de données Room
+    private FocusSessionDao focusSessionDao;
+
+    private static final ExecutorService databaseExecutor =
+            Executors.newSingleThreadExecutor();
+
     // Écran config
     private LinearLayout layoutConfig;
     private TextView tvDuration;
     private ImageButton btnMinus, btnPlus;
-    private TextView chip25, chip45, chip60;   // TextView (plus Button)
+    private TextView chip25, chip45, chip60;
     private Button btnStart;
 
     // Écran session
@@ -62,11 +76,22 @@ public class FocusActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_focus);
 
+        // Initialisation de Room
+        focusSessionDao = AppDataBase
+                .getInstance(getApplicationContext())
+                .focusSessionDao();
+
         bindViews();
         updateDurationText();
         updateSessionInfo();
         setupListeners();
         showConfig();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadSessionInfo();
     }
 
     private void bindViews() {
@@ -119,14 +144,24 @@ public class FocusActivity extends AppCompatActivity {
             }
         });
 
-        btnStop.setOnClickListener(v -> stopSession());
+        // Confirmation avant l'arrêt de la session
+        btnStop.setOnClickListener(v ->
+                new AlertDialog.Builder(this)
+                        .setTitle(R.string.focus_stop_title)
+                        .setMessage(R.string.focus_stop_message)
+                        .setPositiveButton(R.string.oui,
+                                (dialog, which) -> stopSession())
+                        .setNegativeButton(R.string.non, null)
+                        .show()
+        );
 
         // Retour à l'accueil
         navHome.setOnClickListener(v -> finish());
 
-        // Intégration (Er-raqui Abdelouafi) : onglets Calendrier et Notes de la barre de navigation.
+        // Intégration (Er-raqui Abdelouafi)
         findViewById(R.id.navCalendar).setOnClickListener(v ->
                 startActivity(new Intent(this, CalendarActivity.class)));
+
         findViewById(R.id.navNotes).setOnClickListener(v ->
                 startActivity(new Intent(this, NotesActivity.class)));
     }
@@ -137,18 +172,27 @@ public class FocusActivity extends AppCompatActivity {
     }
 
     private void updateDurationText() {
-        tvDuration.setText(String.format(Locale.getDefault(), "%02d : 00", durationMinutes));
+        tvDuration.setText(String.format(
+                Locale.getDefault(),
+                "%02d : 00",
+                durationMinutes
+        ));
+
         updateChips();
     }
 
-    // Met en évidence le chip correspondant à la durée choisie
     private void updateChips() {
         chip25.setBackgroundResource(durationMinutes == 25
-                ? R.drawable.bg_segment_selected : R.drawable.bg_segment_option);
+                ? R.drawable.bg_segment_selected
+                : R.drawable.bg_segment_option);
+
         chip45.setBackgroundResource(durationMinutes == 45
-                ? R.drawable.bg_segment_selected : R.drawable.bg_segment_option);
+                ? R.drawable.bg_segment_selected
+                : R.drawable.bg_segment_option);
+
         chip60.setBackgroundResource(durationMinutes == 60
-                ? R.drawable.bg_segment_selected : R.drawable.bg_segment_option);
+                ? R.drawable.bg_segment_selected
+                : R.drawable.bg_segment_option);
     }
 
     private void showConfig() {
@@ -164,21 +208,30 @@ public class FocusActivity extends AppCompatActivity {
     private void startSession() {
         totalMillis = durationMinutes * 60L * 1000L;
         timeLeftMillis = totalMillis;
+
         progressCircle.setMax(1000);
         progressCircle.setProgress(1000);
+
         showSession();
-        tvStatus.setText("Focus en cours...");
+
+        tvStatus.setText(R.string.focus_running);
+
         updateTimerText();
         startTimer();
     }
 
     private void startTimer() {
         timer = new CountDownTimer(timeLeftMillis, 1000) {
+
             @Override
             public void onTick(long millisUntilFinished) {
                 timeLeftMillis = millisUntilFinished;
+
                 updateTimerText();
-                int progress = (int) (millisUntilFinished * 1000 / totalMillis);
+
+                int progress = (int)
+                        (millisUntilFinished * 1000 / totalMillis);
+
                 progressCircle.setProgress(progress);
             }
 
@@ -186,54 +239,143 @@ public class FocusActivity extends AppCompatActivity {
             public void onFinish() {
                 timeLeftMillis = 0;
                 isRunning = false;
+
                 updateTimerText();
                 progressCircle.setProgress(0);
-                sessionsToday++;
-                minutesToday += durationMinutes;
-                updateSessionInfo();
-                Toast.makeText(FocusActivity.this,
-                        "Session terminée, bravo !", Toast.LENGTH_LONG).show();
+
+                // Enregistrement de la session terminée dans Room
+                saveCompletedSession();
+
+                Toast.makeText(
+                        FocusActivity.this,
+                        R.string.focus_done,
+                        Toast.LENGTH_LONG
+                ).show();
+
                 showConfig();
             }
         }.start();
+
         isRunning = true;
         btnPauseResume.setImageResource(R.drawable.ic_pause);
     }
 
     private void pauseTimer() {
         if (timer != null) timer.cancel();
+
         isRunning = false;
-        tvStatus.setText("En pause");
+
+        tvStatus.setText(R.string.focus_paused);
+
         btnPauseResume.setImageResource(R.drawable.ic_play);
     }
 
     private void resumeTimer() {
-        tvStatus.setText("Focus en cours...");
+        tvStatus.setText(R.string.focus_running);
         startTimer();
     }
 
     private void stopSession() {
         if (timer != null) timer.cancel();
+
         isRunning = false;
+
         showConfig();
+    }
+
+    // Enregistrement d'une session terminée dans Room
+    private void saveCompletedSession() {
+        FocusSession session = new FocusSession(
+                durationMinutes,
+                System.currentTimeMillis()
+        );
+
+        databaseExecutor.execute(() -> {
+            try {
+                focusSessionDao.insert(session);
+                readTodaySessions();
+            } catch (Exception e) {
+                Log.e("FocusActivity",
+                        "Erreur pendant la sauvegarde de la session", e);
+            }
+        });
+    }
+
+    // Chargement des statistiques du jour
+    private void loadSessionInfo() {
+        databaseExecutor.execute(this::readTodaySessions);
+    }
+
+    private void readTodaySessions() {
+        try {
+            Calendar start = Calendar.getInstance();
+
+            start.set(Calendar.HOUR_OF_DAY, 0);
+            start.set(Calendar.MINUTE, 0);
+            start.set(Calendar.SECOND, 0);
+            start.set(Calendar.MILLISECOND, 0);
+
+            Calendar end = (Calendar) start.clone();
+            end.add(Calendar.DAY_OF_YEAR, 1);
+
+            List<FocusSession> sessions =
+                    focusSessionDao.getSessionsOfDay(
+                            start.getTimeInMillis(),
+                            end.getTimeInMillis()
+                    );
+
+            int totalMinutes = 0;
+
+            for (FocusSession session : sessions) {
+                totalMinutes += session.durationMinutes;
+            }
+
+            final int count = sessions.size();
+            final int minutes = totalMinutes;
+
+            runOnUiThread(() -> {
+                if (!isFinishing() && !isDestroyed()) {
+                    sessionsToday = count;
+                    minutesToday = minutes;
+                    updateSessionInfo();
+                }
+            });
+
+        } catch (Exception e) {
+            Log.e("FocusActivity",
+                    "Erreur pendant le chargement des sessions", e);
+        }
     }
 
     private void updateTimerText() {
         long totalSeconds = timeLeftMillis / 1000;
         long min = totalSeconds / 60;
         long sec = totalSeconds % 60;
-        tvTimer.setText(String.format(Locale.getDefault(), "%02d : %02d", min, sec));
+
+        tvTimer.setText(String.format(
+                Locale.getDefault(),
+                "%02d : %02d",
+                min,
+                sec
+        ));
     }
 
     private void updateSessionInfo() {
         String word = sessionsToday > 1 ? "sessions" : "session";
-        tvSessionInfo.setText(String.format(Locale.getDefault(),
-                "%d %s · %d min", sessionsToday, word, minutesToday));
+
+        tvSessionInfo.setText(String.format(
+                Locale.getDefault(),
+                "%d %s · %d min",
+                sessionsToday,
+                word,
+                minutesToday
+        ));
     }
 
     @Override
     protected void onDestroy() {
         super.onDestroy();
+
         if (timer != null) timer.cancel();
     }
 }

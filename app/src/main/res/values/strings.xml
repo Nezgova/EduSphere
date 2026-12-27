@@ -144,4 +144,15 @@ Responsable(s) :
     <string name="notes_image_desc">Image de la note</string>
     <string name="notes_remove_image_title">Retirer cette image ?</string>
     <string name="notes_remove">Retirer</string>
+
+    <!-- ===== Module Focus (Nouhaila MARSI) ===== -->
+    <string name="focus_title">Mode Focus</string>
+    <string name="focus_running">Focus en cours...</string>
+    <string name="focus_paused">En pause</string>
+    <string name="focus_done">Session terminée, bravo !</string>
+    <string name="focus_stop_title">Arrêter la session ?</string>
+    <string name="focus_stop_message">Voulez-vous vraiment arrêter la session en cours ?</string>
+    <string name="oui">Oui</string>
+    <string name="non">Non</string>
+
 </resources>
