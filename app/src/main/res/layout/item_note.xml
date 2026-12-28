@@ -64,7 +64,7 @@ Responsable(s) :
             tools:text="Aujourd'hui · 2 images" />
     </LinearLayout>
 
-    <!-- Bouton ⋮ (servira au PopupMenu Modifier / Supprimer) -->
+    <!-- Bouton ⋮ (PopupMenu Modifier / Supprimer) -->
     <ImageButton
         android:id="@+id/note_more"
         android:layout_width="40dp"

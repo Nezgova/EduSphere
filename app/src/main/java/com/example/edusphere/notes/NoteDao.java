@@ -1,8 +1,7 @@
 /*
  * Projet : EduSphere
  * Fichier : NoteDao.java
- * Description : DAO Room des notes : requêtes d'ajout, de modification,
- *               de suppression et de consultation (table « note »).
+ * Description : DAO Room : les opérations sur la table « note ».
  * Responsable(s) :
  * - AIT OUCHN Soufiane
  */
@@ -19,21 +18,22 @@ import java.util.List;
 @Dao
 public interface NoteDao {
 
-    /** Ajoute une note et retourne l'id de la ligne insérée. */
     @Insert
     long ajouter(Note note);
 
-    /** Modifie la note ayant le même id ; retourne le nombre de lignes modifiées. */
     @Update
     int modifier(Note note);
 
-    /** Supprime la note ayant le même id ; retourne le nombre de lignes supprimées. */
     @Delete
     int supprimer(Note note);
 
-    /** Toutes les notes, la plus récente en haut. */
+    // Toutes les notes, la plus récente en premier
     @Query("SELECT * FROM note ORDER BY date_modification DESC")
     List<Note> consulter();
+
+    // Exemple : texte = "%java%" trouve les notes qui contiennent « java »
+    @Query("SELECT * FROM note WHERE titre LIKE :texte OR contenu LIKE :texte ORDER BY date_modification DESC")
+    List<Note> rechercher(String texte);
 
     @Query("SELECT * FROM note WHERE id = :id")
     Note trouverParId(int id);

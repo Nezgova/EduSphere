@@ -30,10 +30,12 @@ import com.example.edusphere.calendar.TaskDetailActivity;
 import com.example.edusphere.calendar.TaskFormActivity;
 import com.example.edusphere.calendar.TaskRepository;
 import com.example.edusphere.dashboard.DashboardActivity;
+import com.example.edusphere.data.AppDataBase;
 import com.example.edusphere.focus.FocusActivity;
+import com.example.edusphere.notes.NoteDao;
+import com.example.edusphere.notes.NoteDemo;
 import com.example.edusphere.notes.NoteDetailActivity;
 import com.example.edusphere.notes.NoteFormActivity;
-import com.example.edusphere.notes.NoteRepository;
 import com.example.edusphere.notes.NotesActivity;
 import com.example.edusphere.profile.ChangePasswordActivity;
 import com.example.edusphere.profile.ProfileActivity;
@@ -60,11 +62,13 @@ public class BottomNavTest {
     @Test
     public void barre_visible_sur_les_ecrans_secondaires() {
         int task = TaskRepository.getInstance(context).getAll().get(0).getId();
-        int note = NoteRepository.getInstance(context).getAll().get(0).getId();
+        NoteDao noteDao = AppDataBase.getInstance(context).noteDao();
+        NoteDemo.ajouterSiVide(noteDao);
+        int note = noteDao.consulter().get(0).id;
         check(intent(TaskFormActivity.class), R.id.navCalendar);
         check(intent(TaskDetailActivity.class).putExtra(TaskDetailActivity.EXTRA_TASK_ID, task), R.id.navCalendar);
         check(intent(NoteFormActivity.class), R.id.navNotes);
-        check(intent(NoteDetailActivity.class).putExtra(NoteFormActivity.EXTRA_NOTE_ID, note), R.id.navNotes);
+        check(intent(NoteDetailActivity.class).putExtra("id_note", note), R.id.navNotes);
         check(intent(ProfileActivity.class).putExtra(ProfileActivity.EXTRA_USERNAME, "demo"), 0);
         check(intent(ChangePasswordActivity.class).putExtra(ChangePasswordActivity.EXTRA_USERNAME, "demo"), 0);
     }
