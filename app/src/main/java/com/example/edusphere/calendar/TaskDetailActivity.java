@@ -27,6 +27,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.edusphere.R;
+import com.example.edusphere.navigation.BottomNav;
 
 public class TaskDetailActivity extends AppCompatActivity {
 
@@ -56,6 +57,7 @@ public class TaskDetailActivity extends AppCompatActivity {
         Toolbar toolbar = findViewById(R.id.detail_toolbar);
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        BottomNav.setup(this, BottomNav.Tab.CALENDAR);
         TextView titleView = findViewById(R.id.detail_title);
         titleView.setText(titleFromIntent);
 

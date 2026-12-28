@@ -293,4 +293,7 @@ Responsable(s) :
             android:textColor="@color/white"
             app:cornerRadius="12dp" />
     </LinearLayout>
+
+    <!-- Barre de navigation commune (view_bottom_nav.xml) -->
+    <include layout="@layout/view_bottom_nav" />
 </LinearLayout>

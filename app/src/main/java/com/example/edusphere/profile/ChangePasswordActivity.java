@@ -18,6 +18,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.example.edusphere.BaseActivity;
 import com.example.edusphere.R;
+import com.example.edusphere.navigation.BottomNav;
 import com.example.edusphere.auth.User;
 import com.example.edusphere.auth.UserRepository;
 import com.google.android.material.appbar.MaterialToolbar;
@@ -51,6 +52,7 @@ public class ChangePasswordActivity extends BaseActivity {
 
         MaterialToolbar toolbar = findViewById(R.id.password_toolbar);
         toolbar.setNavigationOnClickListener(v -> finish());
+        BottomNav.setup(this, null);
 
         username = getIntent().getStringExtra(EXTRA_USERNAME);
         currentLayout = findViewById(R.id.password_current_layout);

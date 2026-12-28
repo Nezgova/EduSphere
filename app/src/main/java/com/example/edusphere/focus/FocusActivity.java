@@ -9,7 +9,6 @@
  */
 package com.example.edusphere.focus;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.os.SystemClock;
@@ -27,8 +26,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AlertDialog;
 
 import com.example.edusphere.R;
-import com.example.edusphere.calendar.CalendarActivity;
-import com.example.edusphere.notes.NotesActivity;
+import com.example.edusphere.navigation.BottomNav;
 import com.example.edusphere.data.AppDataBase;
 
 import java.util.Locale;
@@ -77,9 +75,6 @@ public class FocusActivity extends AppCompatActivity {
     private TextView tvTimer, tvStatus, tvSessionInfo;
     private ProgressBar progressCircle;
     private ImageButton btnPauseResume, btnStop;
-
-    // Barre de navigation
-    private View navHome;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -172,8 +167,6 @@ public class FocusActivity extends AppCompatActivity {
         progressCircle = findViewById(R.id.progressCircle);
         btnPauseResume = findViewById(R.id.btnPauseResume);
         btnStop = findViewById(R.id.btnStop);
-
-        navHome = findViewById(R.id.navHome);
     }
 
     private void setupListeners() {
@@ -216,15 +209,8 @@ public class FocusActivity extends AppCompatActivity {
                         .show()
         );
 
-        // Retour à l'accueil
-        navHome.setOnClickListener(v -> finish());
-
-        // Intégration (Er-raqui Abdelouafi)
-        findViewById(R.id.navCalendar).setOnClickListener(v ->
-                startActivity(new Intent(this, CalendarActivity.class)));
-
-        findViewById(R.id.navNotes).setOnClickListener(v ->
-                startActivity(new Intent(this, NotesActivity.class)));
+        // Barre de navigation commune : la session continue si on change d'onglet
+        BottomNav.setup(this, BottomNav.Tab.FOCUS);
     }
 
     private void setDuration(int minutes) {

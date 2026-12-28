@@ -11,19 +11,25 @@
 package com.example.edusphere.dashboard;
 
 import android.content.Intent;
+import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AlertDialog;
 import androidx.core.graphics.Insets;
+import androidx.core.graphics.drawable.RoundedBitmapDrawable;
+import androidx.core.graphics.drawable.RoundedBitmapDrawableFactory;
+import androidx.core.view.MenuItemCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.edusphere.BaseActivity;
 import com.example.edusphere.R;
+import com.example.edusphere.navigation.BottomNav;
 import com.example.edusphere.auth.LoginActivity;
 import com.example.edusphere.auth.SessionManager;
 import com.example.edusphere.auth.User;
@@ -34,10 +40,9 @@ import com.example.edusphere.calendar.Task;
 import com.example.edusphere.calendar.TaskDetailActivity;
 import com.example.edusphere.calendar.TaskRepository;
 import com.example.edusphere.calendar.TaskType;
-import com.example.edusphere.focus.FocusActivity;
 import com.example.edusphere.notes.NoteRepository;
-import com.example.edusphere.notes.NotesActivity;
 import com.example.edusphere.profile.ProfileActivity;
+import com.example.edusphere.profile.ProfilePhotoStore;
 import com.google.android.material.appbar.MaterialToolbar;
 
 import java.util.List;
@@ -56,6 +61,9 @@ public class DashboardActivity extends BaseActivity {
 
     /** Tâche affichée dans la carte « Prochaine échéance » (null s'il n'y en a pas). */
     private Task nextTask;
+
+    /** Photo de profil affichée dans la Toolbar (null : icône par défaut). */
+    private Bitmap profilePhoto;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -79,6 +87,7 @@ public class DashboardActivity extends BaseActivity {
         // La Toolbar devient l'ActionBar de l'activité : elle affichera l'Options Menu.
         MaterialToolbar toolbar = findViewById(R.id.dashboard_toolbar);
         setSupportActionBar(toolbar);
+        BottomNav.setup(this, BottomNav.Tab.HOME);
 
         countTasks = findViewById(R.id.dashboard_count_tasks);
         countExams = findViewById(R.id.dashboard_count_exams);
@@ -93,10 +102,19 @@ public class DashboardActivity extends BaseActivity {
         findViewById(R.id.dashboard_tile_profile).setOnClickListener(v -> openProfile());
         // Mode Focus (module de Nouhaila MARSI).
         findViewById(R.id.dashboard_tile_focus).setOnClickListener(v ->
-                startActivity(new Intent(this, FocusActivity.class)));
-        // Notes (module de AIT OUCHN Soufiane) : Intent explicite vers NotesActivity.
+                BottomNav.open(this, BottomNav.Tab.FOCUS));
+        // Notes (module de AIT OUCHN Soufiane).
         findViewById(R.id.dashboard_tile_notes).setOnClickListener(v ->
-                startActivity(new Intent(this, NotesActivity.class)));
+                BottomNav.open(this, BottomNav.Tab.NOTES));
+
+        // « Retour » sur l'accueil quitte l'application sans détruire l'écran : les autres
+        // onglets restent ouverts (une session Focus continue).
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                moveTaskToBack(true);
+            }
+        });
     }
 
     /**
@@ -119,6 +137,17 @@ public class DashboardActivity extends BaseActivity {
         setTitle(getString(R.string.dashboard_greeting, user.getDisplayName()));
         refreshCounters();
         refreshNextDeadline();
+        loadProfilePhoto();
+    }
+
+    /** Relue à chaque retour : la photo a pu être changée dans le Profil. */
+    private void loadProfilePhoto() {
+        ProfilePhotoStore.load(this, username, photo -> {
+            if (!isDestroyed()) {
+                profilePhoto = photo;
+                invalidateOptionsMenu(); // redemande à Android d'appeler onCreateOptionsMenu()
+            }
+        });
     }
 
     /** Compteurs calculés à partir des données du module Calendrier (TaskRepository). */
@@ -167,12 +196,14 @@ public class DashboardActivity extends BaseActivity {
     private void openCalendar() {
         Intent intent = new Intent(this, CalendarActivity.class);
         intent.putExtra(CalendarActivity.EXTRA_SOURCE, getString(R.string.dashboard_opened_from));
+        intent.setFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT); // réutilise le Calendrier déjà ouvert
         startActivity(intent);
     }
 
     private void openProfile() {
         Intent intent = new Intent(this, ProfileActivity.class);
         intent.putExtra(ProfileActivity.EXTRA_USERNAME, username);
+        intent.setFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
         startActivity(intent);
     }
 
@@ -181,7 +212,20 @@ public class DashboardActivity extends BaseActivity {
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_dashboard, menu);
+        if (profilePhoto != null) {
+            showPhotoIcon(menu.findItem(R.id.action_profile));
+        }
         return true;
+    }
+
+    /** Remplace l'icône du profil par la photo, réduite à 32 dp et découpée en cercle. */
+    private void showPhotoIcon(MenuItem item) {
+        int size = Math.round(32 * getResources().getDisplayMetrics().density);
+        Bitmap small = Bitmap.createScaledBitmap(profilePhoto, size, size, true);
+        RoundedBitmapDrawable round = RoundedBitmapDrawableFactory.create(getResources(), small);
+        round.setCircular(true);
+        MenuItemCompat.setIconTintList(item, null); // sans la teinte violette de l'icône
+        item.setIcon(round);
     }
 
     @Override

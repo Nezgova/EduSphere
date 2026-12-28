@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Projet : EduSphere
+Fichier : styles_nav.xml
+Description : Styles et textes de la barre de navigation du bas
+Responsable(s) :
+- Nouhaila MARSI (barre d'origine)
+- Er-raqui Abdelouafi
+-->
+<resources>
+    <string name="nav_home">Accueil</string>
+    <string name="nav_calendar">Calendrier</string>
+    <string name="nav_focus">Focus</string>
+    <string name="nav_notes">Notes</string>
+
+    <!-- Un onglet : les quatre se partagent la largeur (layout_weight) -->
+    <style name="EduSphere.NavItem" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:foreground">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <style name="EduSphere.NavIcon" parent="">
+        <item name="android:layout_width">24dp</item>
+        <item name="android:layout_height">24dp</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="EduSphere.NavLabel" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/edu_text_secondary</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+</resources>

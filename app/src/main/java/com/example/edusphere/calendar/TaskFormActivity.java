@@ -37,6 +37,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.edusphere.R;
+import com.example.edusphere.navigation.BottomNav;
 import com.google.android.material.button.MaterialButton;
 
 import java.util.Calendar;
@@ -100,6 +101,7 @@ public class TaskFormActivity extends AppCompatActivity {
         Toolbar toolbar = findViewById(R.id.form_toolbar);
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        BottomNav.setup(this, BottomNav.Tab.CALENDAR, this::confirmLeave);
 
         bindViews();
         setupSpinners();
@@ -210,10 +212,10 @@ public class TaskFormActivity extends AppCompatActivity {
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
-                confirmLeave();
+                confirmLeave(TaskFormActivity.this::finish);
             }
         });
-        findViewById(R.id.form_cancel).setOnClickListener(v -> confirmLeave());
+        findViewById(R.id.form_cancel).setOnClickListener(v -> confirmLeave(this::finish));
         findViewById(R.id.form_submit).setOnClickListener(v -> save());
 
         RadioGroup modeGroup = findViewById(R.id.form_mode_group);
@@ -362,23 +364,23 @@ public class TaskFormActivity extends AppCompatActivity {
     /** Flèche retour de la Toolbar : confirmation avant de quitter. */
     @Override
     public boolean onSupportNavigateUp() {
-        confirmLeave();
+        confirmLeave(this::finish);
         return true;
     }
 
     /** AlertDialog de confirmation avant de quitter si des données ont été saisies. */
-    private void confirmLeave() {
+    private void confirmLeave(Runnable leave) {
         boolean changed = !titleInput.getText().toString().trim().equals(initialTitle)
                 || !descriptionInput.getText().toString().trim().equals(initialDescription);
         if (!changed) {
-            finish();
+            leave.run();
             return;
         }
         new AlertDialog.Builder(this)
                 .setTitle(R.string.form_discard_title)
                 .setMessage(R.string.form_discard_message)
                 .setNegativeButton(R.string.dialog_cancel, null)
-                .setPositiveButton(R.string.form_discard_yes, (d, w) -> finish())
+                .setPositiveButton(R.string.form_discard_yes, (d, w) -> leave.run())
                 .show();
     }
 }

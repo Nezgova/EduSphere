@@ -39,6 +39,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.edusphere.R;
+import com.example.edusphere.navigation.BottomNav;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.ArrayList;
@@ -89,6 +90,7 @@ public class CalendarActivity extends AppCompatActivity {
         Toolbar toolbar = findViewById(R.id.calendar_toolbar);
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        BottomNav.setup(this, BottomNav.Tab.CALENDAR);
 
         // Donnée reçue de l'écran appelant : getIntent() + getStringExtra().
         String source = getIntent().getStringExtra(EXTRA_SOURCE);

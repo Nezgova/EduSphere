@@ -29,6 +29,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.edusphere.R;
+import com.example.edusphere.navigation.BottomNav;
 import com.google.android.material.appbar.MaterialToolbar;
 
 import java.util.ArrayList;
@@ -70,6 +71,7 @@ public class NoteFormActivity extends AppCompatActivity {
         MaterialToolbar toolbar = findViewById(R.id.note_form_toolbar);
         setSupportActionBar(toolbar);
         toolbar.setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
+        BottomNav.setup(this, BottomNav.Tab.NOTES, this::confirmLeave);
 
         titleField = findViewById(R.id.note_form_title);
         contentField = findViewById(R.id.note_form_content);
@@ -156,6 +158,24 @@ public class NoteFormActivity extends AppCompatActivity {
                     selectedImages.remove(uri);
                     showImages();
                 })
+                .show();
+    }
+
+    /** Barre du bas : confirmation avant de quitter si la note a été modifiée. */
+    private void confirmLeave(Runnable leave) {
+        boolean isNew = noteToEdit == null;
+        boolean changed = !titleField.getText().toString().trim().equals(isNew ? "" : noteToEdit.getTitle())
+                || !contentField.getText().toString().trim().equals(isNew ? "" : noteToEdit.getContent())
+                || !selectedImages.equals(isNew ? new ArrayList<>() : noteToEdit.getImageUris());
+        if (!changed) {
+            leave.run();
+            return;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.form_discard_title)
+                .setMessage(R.string.form_discard_message)
+                .setNegativeButton(R.string.dialog_cancel, null)
+                .setPositiveButton(R.string.form_discard_yes, (dialog, which) -> leave.run())
                 .show();
     }
 

@@ -235,4 +235,7 @@ Responsable(s) :
             </TableLayout>
         </LinearLayout>
     </ScrollView>
+
+    <!-- Barre de navigation commune (view_bottom_nav.xml) -->
+    <include layout="@layout/view_bottom_nav" />
 </LinearLayout>

@@ -34,6 +34,7 @@ import androidx.core.widget.ImageViewCompat;
 
 import com.example.edusphere.BaseActivity;
 import com.example.edusphere.R;
+import com.example.edusphere.navigation.BottomNav;
 import com.example.edusphere.auth.LoginActivity;
 import com.example.edusphere.auth.SessionManager;
 import com.example.edusphere.auth.User;
@@ -79,6 +80,7 @@ public class ProfileActivity extends BaseActivity {
 
         MaterialToolbar toolbar = findViewById(R.id.profile_toolbar);
         toolbar.setNavigationOnClickListener(v -> finish());
+        BottomNav.setup(this, null);
 
         avatar = findViewById(R.id.profile_avatar);
         displayName = findViewById(R.id.profile_display_name);

@@ -17,6 +17,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.edusphere.R;
+import com.example.edusphere.navigation.BottomNav;
 import com.google.android.material.appbar.MaterialToolbar;
 
 public class NotesActivity extends AppCompatActivity {
@@ -35,6 +36,7 @@ public class NotesActivity extends AppCompatActivity {
         MaterialToolbar toolbar = findViewById(R.id.notes_toolbar);
         setSupportActionBar(toolbar);
         toolbar.setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
+        BottomNav.setup(this, BottomNav.Tab.NOTES);
 
         // Ajouter le fragment une seule fois (Android le recrée seul après une rotation)
         if (savedInstanceState == null) {

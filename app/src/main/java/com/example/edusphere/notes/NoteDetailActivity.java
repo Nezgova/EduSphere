@@ -27,6 +27,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 
 import com.example.edusphere.R;
+import com.example.edusphere.navigation.BottomNav;
 import com.google.android.material.appbar.MaterialToolbar;
 
 import java.text.SimpleDateFormat;
@@ -52,6 +53,7 @@ public class NoteDetailActivity extends AppCompatActivity {
         MaterialToolbar toolbar = findViewById(R.id.note_detail_toolbar);
         setSupportActionBar(toolbar);
         toolbar.setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
+        BottomNav.setup(this, BottomNav.Tab.NOTES);
 
         // Donnée transmise par la liste : l'identifiant de la note à afficher
         noteId = getIntent().getIntExtra(NoteFormActivity.EXTRA_NOTE_ID, -1);

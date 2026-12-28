@@ -170,4 +170,7 @@ Responsable(s) :
             app:icon="@drawable/ic_edit_note"
             app:iconTint="@color/white" />
     </LinearLayout>
+
+    <!-- Barre de navigation commune (view_bottom_nav.xml) -->
+    <include layout="@layout/view_bottom_nav" />
 </LinearLayout>
