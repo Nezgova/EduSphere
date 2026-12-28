@@ -1,61 +1,72 @@
 /*
  * Projet : EduSphere
  * Fichier : Note.java
- * Description : Modèle d'une note personnelle (titre, contenu, date, images).
- *               Entité Room : chaque objet Note est une ligne de la table « note ».
+ * Description : Entité Room : chaque objet Note est une ligne de la table « note ».
  * Responsable(s) :
  * - AIT OUCHN Soufiane
  */
 package com.example.edusphere.notes;
 
+import androidx.annotation.NonNull;
 import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
-import androidx.room.TypeConverters;
 
 import java.util.ArrayList;
-import java.util.List;
+import java.util.Calendar;
 
 @Entity(tableName = "note")
-@TypeConverters(ImageListConverter.class)
 public class Note {
 
+    // 0 = nouvelle note : Room génère l'id lors de l'insertion
     @PrimaryKey(autoGenerate = true)
-    private int id;
+    public int id;
 
     @ColumnInfo(name = "titre")
-    private String title;
+    public String titre;
 
     @ColumnInfo(name = "contenu")
-    private String content;
+    public String contenu;
 
-    /** Date de dernière modification, en millisecondes. */
+    // Date de la dernière modification, en millisecondes
     @ColumnInfo(name = "date_modification")
-    private long updatedAt;
+    public long dateModification;
 
-    /** Liens des images jointes (enregistrés en texte par ImageListConverter). */
+    // Liens des images dans un seul texte, un lien par ligne
     @ColumnInfo(name = "images")
-    private List<String> imageUris = new ArrayList<>();
+    public String images = "";
 
-    /** L'id est généré automatiquement par Room lors de l'insertion. */
-    public Note(String title, String content, long updatedAt) {
-        this.title = title;
-        this.content = content;
-        this.updatedAt = updatedAt;
+    public Note(String titre, String contenu, long dateModification) {
+        this.titre = titre;
+        this.contenu = contenu;
+        this.dateModification = dateModification;
     }
 
-    public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
+    /** Transforme le texte « images » en liste de liens. */
+    public ArrayList<String> listeImages() {
+        ArrayList<String> liste = new ArrayList<>();
+        for (String lien : images.split("\n")) {
+            if (!lien.isEmpty()) {
+                liste.add(lien);
+            }
+        }
+        return liste;
+    }
 
-    public String getTitle() { return title; }
-    public void setTitle(String title) { this.title = title; }
+    /** Date sous la forme jour/mois/année. */
+    public String dateTexte() {
+        Calendar c = Calendar.getInstance();
+        c.setTimeInMillis(dateModification);
+        int jour = c.get(Calendar.DAY_OF_MONTH);
+        int mois = c.get(Calendar.MONTH) + 1; // les mois commencent à 0
+        int annee = c.get(Calendar.YEAR);
+        return jour + "/" + mois + "/" + annee;
+    }
 
-    public String getContent() { return content; }
-    public void setContent(String content) { this.content = content; }
-
-    public long getUpdatedAt() { return updatedAt; }
-    public void setUpdatedAt(long updatedAt) { this.updatedAt = updatedAt; }
-
-    public List<String> getImageUris() { return imageUris; }
-    public void setImageUris(List<String> imageUris) { this.imageUris = imageUris; }
+    /** Texte affiché par l'ArrayAdapter : le titre de la note. */
+    @NonNull
+    @Override
+    public String toString() {
+        return titre;
+    }
 }

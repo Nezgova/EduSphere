@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Projet : EduSphere
+Fichier : item_note_image.xml
+Description : Une image jointe à une note (formulaire et détails).
+Responsable(s) :
+- AIT OUCHN Soufiane
+-->
+<ImageView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="180dp"
+    android:layout_marginTop="8dp"
+    android:background="@drawable/bg_input"
+    android:contentDescription="@string/notes_image_desc"
+    android:scaleType="centerCrop" />

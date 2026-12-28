@@ -117,19 +117,13 @@ Responsable(s) :
                     android:textSize="12sp" />
             </LinearLayout>
 
-            <!-- Images choisies (remplies en Java) -->
-            <HorizontalScrollView
+            <!-- Images choisies (ajoutées en Java) -->
+            <LinearLayout
+                android:id="@+id/note_form_images"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:scrollbars="none">
-
-                <LinearLayout
-                    android:id="@+id/note_form_images"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal" />
-            </HorizontalScrollView>
+                android:layout_marginTop="4dp"
+                android:orientation="vertical" />
         </LinearLayout>
     </ScrollView>
 

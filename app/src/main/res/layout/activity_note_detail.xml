@@ -28,7 +28,8 @@ Responsable(s) :
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -72,7 +73,7 @@ Responsable(s) :
                 android:textSize="15sp"
                 tools:text="try / catch / finally. Exceptions vérifiées vs non vérifiées." />
 
-            <!-- Images de la note (remplies en Java à l'étape des images) -->
+            <!-- Images de la note (ajoutées en Java) -->
             <LinearLayout
                 android:id="@+id/note_detail_images"
                 android:layout_width="match_parent"

@@ -104,14 +104,12 @@ Responsable(s) :
     <!-- Module Notes (AIT OUCHN Soufiane) -->
     <string name="notes_title">Notes</string>
     <string name="notes_search_hint">Rechercher une note…</string>
+    <string name="notes_search">Rechercher</string>
     <string name="notes_empty">Aucune note pour le moment</string>
     <string name="notes_add">Ajouter une note</string>
 
     <string name="notes_options">Options de la note</string>
-    <string name="notes_today">Aujourd\'hui</string>
-    <string name="notes_yesterday">Hier</string>
-    <string name="notes_subtitle_text">%1$s · Texte</string>
-    <string name="notes_subtitle_images">%1$s · %2$d image(s)</string>
+    <string name="notes_subtitle">%1$s · %2$d image(s)</string>
 
     <string name="notes_new">Nouvelle note</string>
     <string name="notes_edit">Modifier la note</string>

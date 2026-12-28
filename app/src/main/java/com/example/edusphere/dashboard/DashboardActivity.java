@@ -40,7 +40,9 @@ import com.example.edusphere.calendar.Task;
 import com.example.edusphere.calendar.TaskDetailActivity;
 import com.example.edusphere.calendar.TaskRepository;
 import com.example.edusphere.calendar.TaskType;
-import com.example.edusphere.notes.NoteRepository;
+import com.example.edusphere.data.AppDataBase;
+import com.example.edusphere.notes.NoteDao;
+import com.example.edusphere.notes.NoteDemo;
 import com.example.edusphere.profile.ProfileActivity;
 import com.example.edusphere.profile.ProfilePhotoStore;
 import com.google.android.material.appbar.MaterialToolbar;
@@ -161,8 +163,10 @@ public class DashboardActivity extends BaseActivity {
         }
         countTasks.setText(String.valueOf(tasks.size()));
         countExams.setText(String.valueOf(exams));
-        // Nombre de notes du module Notes (NoteRepository, même principe que TaskRepository).
-        countNotes.setText(String.valueOf(NoteRepository.getInstance(this).count()));
+        // Nombre de notes du module Notes (table « note »).
+        NoteDao noteDao = AppDataBase.getInstance(this).noteDao();
+        NoteDemo.ajouterSiVide(noteDao);
+        countNotes.setText(String.valueOf(noteDao.compter()));
     }
 
     private void refreshNextDeadline() {
