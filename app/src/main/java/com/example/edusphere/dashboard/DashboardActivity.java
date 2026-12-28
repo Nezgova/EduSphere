@@ -18,13 +18,14 @@ import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.edusphere.BaseActivity;
 import com.example.edusphere.R;
 import com.example.edusphere.auth.LoginActivity;
+import com.example.edusphere.auth.SessionManager;
 import com.example.edusphere.auth.User;
 import com.example.edusphere.auth.UserRepository;
 import com.example.edusphere.calendar.CalendarActivity;
@@ -41,7 +42,7 @@ import com.google.android.material.appbar.MaterialToolbar;
 
 import java.util.List;
 
-public class DashboardActivity extends AppCompatActivity {
+public class DashboardActivity extends BaseActivity {
 
     /** Clé de la donnée transmise par LoginActivity (nom d'utilisateur connecté). */
     public static final String EXTRA_USERNAME = "com.example.edusphere.dashboard.EXTRA_USERNAME";
@@ -108,7 +109,7 @@ public class DashboardActivity extends AppCompatActivity {
         if (username == null) {
             return;
         }
-        User user = UserRepository.getInstance().findByUsername(username);
+        User user = UserRepository.getInstance(this).findByUsername(username);
         if (user == null) {
             // Le compte a été supprimé depuis le Profil.
             goToLogin();
@@ -199,12 +200,15 @@ public class DashboardActivity extends AppCompatActivity {
 
     /** Boîte de dialogue de confirmation avant la déconnexion. */
     private void confirmLogout() {
-        new AlertDialog.Builder(this)
+        showSafeDialog(new AlertDialog.Builder(this)
                 .setTitle(R.string.logout_title)
                 .setMessage(R.string.logout_message)
-                .setPositiveButton(R.string.logout_confirm, (dialog, which) -> goToLogin())
-                .setNegativeButton(R.string.dialog_cancel, (dialog, which) -> dialog.dismiss())
-                .show();
+                .setPositiveButton(R.string.logout_confirm, (dialog, which) -> {
+                    // Oublie l'utilisateur, sinon la Connexion rouvrirait le Tableau de bord.
+                    new SessionManager(this).clear();
+                    goToLogin();
+                })
+                .setNegativeButton(R.string.dialog_cancel, (dialog, which) -> dialog.dismiss()));
     }
 
     /**

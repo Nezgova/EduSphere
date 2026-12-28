@@ -4,7 +4,8 @@ Projet : EduSphere
 Fichier : activity_profile.xml
 Description : Écran « Mon profil » : avatar avec badge appareil photo (FrameLayout :
               superposition), nom d'utilisateur (lecture seule), nom complet et
-              email modifiables, bouton d'enregistrement et suppression du compte.
+              email modifiables, bouton d'enregistrement, changement du mot de passe
+              et suppression du compte.
 Responsable(s) :
 - Er-raqui Abdelouafi
 -->
@@ -134,6 +135,14 @@ Responsable(s) :
                 style="@style/EduSphere.PrimaryButton"
                 android:layout_marginTop="28dp"
                 android:text="@string/profile_save" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/profile_change_password"
+                style="@style/EduSphere.OutlinedButton"
+                android:layout_marginTop="12dp"
+                android:text="@string/password_title"
+                app:icon="@drawable/ic_lock"
+                app:iconTint="@color/edu_text_secondary" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/profile_delete"

@@ -1,44 +1,50 @@
 /*
  * Projet : EduSphere
  * Fichier : UserRepository.java
- * Description : Stockage en mémoire des comptes utilisateurs (même principe que
- *               TaskRepository du module Calendrier). Une seule instance est
- *               partagée par Connexion, Inscription, Tableau de bord et Profil.
- *               Les données sont perdues à la fermeture de l'application ; elles
- *               seront déplacées dans la base de données (SQLite / Room) lors de
- *               l'étape « persistance » sans changer les méthodes publiques.
+ * Description : Accès aux comptes utilisateurs pour les écrans Connexion,
+ *               Inscription, Tableau de bord et Profil. Utilise le DAO Room : les
+ *               comptes restent enregistrés après la fermeture de l'application.
+ *               Le compte de démonstration est ajouté si la table est vide.
  * Responsable(s) :
  * - Er-raqui Abdelouafi
  */
 package com.example.edusphere.auth;
 
-import java.util.ArrayList;
-import java.util.List;
+import android.content.Context;
+
+import com.example.edusphere.data.AppDataBase;
 
 public final class UserRepository {
 
     private static UserRepository instance;
 
-    private final List<User> users = new ArrayList<>();
+    private final UserDao dao;
 
-    private UserRepository() {
-        // Compte de démonstration pour tester sans s'inscrire.
-        users.add(new User("demo", "Étudiant Démo", "demo@edusphere.com", "123456"));
+    private UserRepository(Context context) {
+        dao = AppDataBase.getInstance(context).userDao();
+        if (dao.compter() == 0) {
+            // Compte de démonstration pour tester sans s'inscrire.
+            register("demo", "Étudiant Démo", "demo@edusphere.com", "123456");
+        }
     }
 
-    /** Patron Singleton : toujours la même liste, quel que soit l'écran appelant. */
-    public static synchronized UserRepository getInstance() {
+    /** Patron Singleton : une seule instance partagée par tous les écrans. */
+    public static synchronized UserRepository getInstance(Context context) {
         if (instance == null) {
-            instance = new UserRepository();
+            instance = new UserRepository(context);
         }
         return instance;
     }
 
     // ------------------------------------------------------------- lecture (Read)
 
-    /** Recherche par nom d'utilisateur (sans tenir compte des majuscules). Retourne null si absent. */
+    /**
+     * Recherche par nom d'utilisateur, sans tenir compte des majuscules. Comparaison en
+     * Java car SQLite ne sait pas ignorer la casse des lettres accentuées (« é » et « É »).
+     * Retourne null si le compte n'existe pas.
+     */
     public User findByUsername(String username) {
-        for (User user : users) {
+        for (User user : dao.consulter()) {
             if (user.getUsername().equalsIgnoreCase(username)) {
                 return user;
             }
@@ -49,7 +55,7 @@ public final class UserRepository {
     /** Retourne l'utilisateur si le couple identifiant / mot de passe est correct, sinon null. */
     public User checkLogin(String username, String password) {
         User user = findByUsername(username);
-        if (user != null && user.getPassword().equals(password)) {
+        if (user != null && PasswordHasher.matches(password, user.getPasswordHash())) {
             return user;
         }
         return null;
@@ -58,11 +64,11 @@ public final class UserRepository {
     // ----------------------------------------------------------- écriture (C, U, D)
 
     /** Ajoute un compte. Retourne false si le nom d'utilisateur est déjà pris. */
-    public boolean register(User user) {
-        if (findByUsername(user.getUsername()) != null) {
+    public boolean register(String username, String fullName, String email, String password) {
+        if (findByUsername(username) != null) {
             return false;
         }
-        users.add(user);
+        dao.ajouter(new User(username, fullName, email, PasswordHasher.hash(password)));
         return true;
     }
 
@@ -74,12 +80,22 @@ public final class UserRepository {
         }
         user.setFullName(fullName);
         user.setEmail(email);
-        return true;
+        return dao.modifier(user) > 0;
+    }
+
+    /** Remplace le mot de passe. Retourne false si l'utilisateur n'existe pas. */
+    public boolean changePassword(String username, String newPassword) {
+        User user = findByUsername(username);
+        if (user == null) {
+            return false;
+        }
+        user.setPasswordHash(PasswordHasher.hash(newPassword));
+        return dao.modifier(user) > 0;
     }
 
     /** Supprime le compte. Retourne true si un compte a bien été supprimé. */
     public boolean delete(String username) {
         User user = findByUsername(username);
-        return user != null && users.remove(user);
+        return user != null && dao.supprimer(user) > 0;
     }
 }

@@ -14,16 +14,17 @@ import android.util.Patterns;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.edusphere.BaseActivity;
 import com.example.edusphere.R;
+import com.example.edusphere.profile.ProfilePhotoStore;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
-public class RegisterActivity extends AppCompatActivity {
+public class RegisterActivity extends BaseActivity {
 
     private TextInputLayout usernameLayout;
     private TextInputLayout emailLayout;
@@ -67,7 +68,7 @@ public class RegisterActivity extends AppCompatActivity {
         String email = textOf(emailInput);
         String password = textOf(passwordInput);
         String confirm = textOf(confirmInput);
-        UserRepository repository = UserRepository.getInstance();
+        UserRepository repository = UserRepository.getInstance(this);
 
         // 1. Nom d'utilisateur : obligatoire, sans espace, pas déjà utilisé.
         if (username.isEmpty()) {
@@ -103,7 +104,9 @@ public class RegisterActivity extends AppCompatActivity {
         }
 
         // Tout est valide : création du compte (le nom complet pourra être ajouté dans le Profil).
-        repository.register(new User(username, "", email, password));
+        repository.register(username, "", email, password);
+        // Un nouveau compte ne doit pas hériter de la photo d'un ancien compte du même nom.
+        ProfilePhotoStore.delete(this, username);
         Toast.makeText(this, R.string.register_success, Toast.LENGTH_LONG).show();
         finish(); // retour à l'écran de connexion
     }

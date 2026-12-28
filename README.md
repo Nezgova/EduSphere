@@ -87,7 +87,7 @@ Après la synchronisation Gradle, choisissez la configuration d'exécution `app`
 7. Ouvrez une Pull Request vers `main`.
 8. Relisez les changements, résolvez les conflits et fusionnez seulement si le projet compile encore.
 
-Évitez de modifier `MainActivity`, `activity_main.xml`, les couleurs/thèmes globaux ou la navigation commune en même temps qu'un autre membre sans vous coordonner. Chaque fichier Java et XML ajouté pour le cours doit contenir un commentaire d'en-tête avec le projet, le nom du fichier, sa description et le membre responsable.
+Évitez de modifier `AndroidManifest.xml`, `BaseActivity`, les couleurs/thèmes globaux ou la navigation commune en même temps qu'un autre membre sans vous coordonner. Chaque fichier Java et XML ajouté pour le cours doit contenir un commentaire d'en-tête avec le projet, le nom du fichier, sa description et le membre responsable.
 
 ## Structure actuelle des modules
 

@@ -5,12 +5,14 @@
  *               et historique des sessions avec Room
  * Responsable(s) :
  *  - Nouhaila MARSI
+ *  - Er-raqui Abdelouafi (session conservée après une rotation)
  */
 package com.example.edusphere.focus;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.CountDownTimer;
+import android.os.SystemClock;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
@@ -20,6 +22,7 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AlertDialog;
 
@@ -39,6 +42,13 @@ public class FocusActivity extends AppCompatActivity {
     private static final int STEP_MINUTES = 5;
     private static final int MIN_MINUTES = 5;
     private static final int MAX_MINUTES = 120;
+
+    // Clés de l'état sauvegardé avant une rotation (Er-raqui Abdelouafi)
+    private static final String STATE_DURATION = "focus_duration";
+    private static final String STATE_IN_SESSION = "focus_in_session";
+    private static final String STATE_RUNNING = "focus_running";
+    private static final String STATE_TIME_LEFT = "focus_time_left";
+    private static final String STATE_SAVED_AT = "focus_saved_at";
 
     private int durationMinutes = 25;
     private long totalMillis;
@@ -81,11 +91,62 @@ public class FocusActivity extends AppCompatActivity {
                 .getInstance(getApplicationContext())
                 .focusSessionDao();
 
+        if (savedInstanceState != null) {
+            durationMinutes = savedInstanceState.getInt(STATE_DURATION, durationMinutes);
+        }
+
         bindViews();
         updateDurationText();
         updateSessionInfo();
         setupListeners();
         showConfig();
+
+        if (savedInstanceState != null
+                && savedInstanceState.getBoolean(STATE_IN_SESSION)) {
+            restoreSession(savedInstanceState);
+        }
+    }
+
+    /**
+     * Sauvegarde de la session avant que l'écran soit détruit (rotation, ou
+     * application arrêtée par Android en arrière-plan).
+     */
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+
+        outState.putInt(STATE_DURATION, durationMinutes);
+        outState.putBoolean(STATE_IN_SESSION,
+                layoutSession.getVisibility() == View.VISIBLE);
+        outState.putBoolean(STATE_RUNNING, isRunning);
+        outState.putLong(STATE_TIME_LEFT, timeLeftMillis);
+        // elapsedRealtime() : horloge qui ne change pas si l'utilisateur modifie l'heure
+        outState.putLong(STATE_SAVED_AT, SystemClock.elapsedRealtime());
+    }
+
+    /** Reprend la session (en cours ou en pause) là où elle en était. */
+    private void restoreSession(Bundle state) {
+        totalMillis = durationMinutes * 60L * 1000L;
+        timeLeftMillis = state.getLong(STATE_TIME_LEFT);
+
+        boolean wasRunning = state.getBoolean(STATE_RUNNING);
+        if (wasRunning) {
+            // Le temps a continué de passer pendant que l'écran était détruit.
+            // Minimum 1 ms : si la session est finie, onFinish() l'enregistre aussitôt.
+            long elapsed = SystemClock.elapsedRealtime() - state.getLong(STATE_SAVED_AT);
+            timeLeftMillis = Math.max(1, timeLeftMillis - elapsed);
+        }
+
+        progressCircle.setMax(1000);
+        progressCircle.setProgress((int) (timeLeftMillis * 1000 / totalMillis));
+        updateTimerText();
+        showSession();
+
+        if (wasRunning) {
+            resumeTimer();
+        } else {
+            pauseTimer();
+        }
     }
 
     @Override

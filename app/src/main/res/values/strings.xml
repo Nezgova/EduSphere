@@ -9,8 +9,6 @@ Responsable(s) :
     <string name="app_name">EduSphere</string>
 
     <!-- ===== Module Calendrier / Planning (Mohamed Nezhari) ===== -->
-    <string name="open_calendar">Ouvrir le calendrier</string>
-    <string name="calendar_opened_from_home">Ouvert depuis l\'accueil</string>
     <string name="calendar_title">Calendrier</string>
     <string name="calendar_mode_month">Mois</string>
     <string name="calendar_mode_week">Semaine</string>
@@ -114,8 +112,6 @@ Responsable(s) :
     <string name="notes_yesterday">Hier</string>
     <string name="notes_subtitle_text">%1$s · Texte</string>
     <string name="notes_subtitle_images">%1$s · %2$d image(s)</string>
-
-    <string name="open_notes">Ouvrir les notes</string>
 
     <string name="notes_new">Nouvelle note</string>
     <string name="notes_edit">Modifier la note</string>

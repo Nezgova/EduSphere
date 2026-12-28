@@ -80,12 +80,28 @@ Responsable(s) :
                 android:maxLines="1" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- layout_gravity="end" : le texte se place à droite dans son parent -->
-        <TextView
-            android:id="@+id/login_forgot"
-            style="@style/EduSphere.LinkText"
-            android:layout_gravity="end"
-            android:text="@string/login_forgot" />
+        <!-- layout_weight="1" : la case prend la largeur restante et pousse le lien à droite -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.google.android.material.checkbox.MaterialCheckBox
+                android:id="@+id/login_remember"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:checked="true"
+                android:text="@string/login_remember"
+                android:textColor="@color/edu_text_primary"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/login_forgot"
+                style="@style/EduSphere.LinkText"
+                android:text="@string/login_forgot" />
+        </LinearLayout>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/login_button"
